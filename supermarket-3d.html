@@ -180,6 +180,7 @@ body.embed .seg button { font-size: 12px; padding: 4px 9px; }
           <button type="button" data-light="pbr" aria-pressed="false">PBR · солнце по рефу</button>
           <button type="button" data-light="baked" aria-pressed="false">Карта света</button>
           <button type="button" data-light="normals" aria-pressed="false">Нормали</button>
+          <button type="button" id="wirebtn" aria-pressed="false" title="Рёбра треугольников поверх выбранного света">Сетка</button>
         </div><p class="small" id="lightnote"></p></div>
         <div><h3>Вращение</h3><div class="seg" id="spinseg" role="group" aria-label="Автовращение">
           <button type="button" data-spin="1" aria-pressed="false">Авто</button>
@@ -449,6 +450,7 @@ function layout(resetCamera) {
     : state.broken ? "278 кусков разрушения, каждый повёрнут случайно и положен на землю. Текстура × пигмент, без запечённого света: так игра рисует обломки. Граней разлома в файле нет: у куска только внешние грани."
     : "Супермаркет: пигмент × запечённый свет.";
   applyLight(shown);
+  syncWire();
   document.getElementById("tris").textContent = "Треугольники LOD" + state.lod + ": " + shown.map(it => it.v.lods[state.lod]).join("");
   if (resetCamera) {
     const it = shown[0];
@@ -506,12 +508,31 @@ function applyLight(shown) {
     : mode === "baked" ? "Цвет × карта света (AO + солнце + небо), без источников в сцене. Карта лежит на LOD0."
     : mode === "normals" ? "Карты нормалей на модели, без света: швы кирпича и края камней — канавки, краска гладкая."
     : "Цвет × свет в вершинах: так дом рисует игра.";
-  document.querySelectorAll("#lightseg button").forEach(b => { b.disabled = !withPbr.length && b.dataset.light !== "game"; });
+  document.querySelectorAll("#lightseg button[data-light]").forEach(b => { b.disabled = !withPbr.length && b.dataset.light !== "game"; });
 }
+// "Сетка": the triangles' edges over whatever light is on. Every model mesh gets a wireframe twin on its own
+// geometry; the solid materials step back a little in depth (polygon offset), or the lines come out dashed.
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x0b0f14, wireframe: true, transparent: true, opacity: 0.5, depthWrite: false });
+let wireOn = false;
+function syncWire() {
+  scene.traverse(o => {
+    if (!o.isMesh || !o.userData.mats) return;
+    let w = o.userData.wire;
+    if (!w && wireOn) { w = o.userData.wire = new THREE.Mesh(o.geometry, wireMat); o.add(w); }
+    if (w) { w.visible = wireOn; w.geometry = o.geometry; }
+    for (const k in o.userData.mats) Object.assign(o.userData.mats[k], { polygonOffset: wireOn, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  });
+}
+document.getElementById("wirebtn").addEventListener("click", e => {
+  wireOn = !wireOn;
+  e.currentTarget.setAttribute("aria-pressed", wireOn);
+  syncWire();
+});
+
 document.getElementById("lightseg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const b = e.target.closest("button[data-light]"); if (!b || b.disabled) return;
   state.light = b.dataset.light;
-  document.querySelectorAll("#lightseg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("#lightseg button[data-light]").forEach(x => x.setAttribute("aria-pressed", x === b));
   layout(false);
 });
 
