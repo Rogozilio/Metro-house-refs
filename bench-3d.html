@@ -532,7 +532,7 @@ Promise.all(V.map((v, i) => loader.loadAsync(BASE + "models/" + v.file + ".glb")
   items[i] = { v, holder, root, lods, tag, disc, catcher, height: box.max.y - box.min.y, reach: box.getSize(new THREE.Vector3()).length() * 0.5 };
 }))).then(() => {
   document.getElementById("loading").remove();
-  layout(true);
+  layout(true);   // the only camera placement: a control never resets the view
 }).catch(err => { document.getElementById("loading").textContent = "Не удалось загрузить модель: " + err.message; });
 
 // the door wall faces +Z in the GLBs; one house is seen front-right like the reference, the row from the front
@@ -679,7 +679,7 @@ function setPick(id) {
   pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === id));
   renderInfo();
   document.getElementById("info").scrollTop = 0;
-  layout(true);
+  layout(false);
 }
 pick.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPick(b.dataset.pick); });
 document.addEventListener("click", e => {
