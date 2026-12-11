@@ -858,7 +858,7 @@ const READY = new Set(["h:stilt_shack", "h:park_cafe", "h:cinderblock_hut", "h:s
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
-const POLISH = new Set(["h:orangery", "h:park_cafe"]);
+const POLISH = new Set(["h:park_cafe"]);
 const isPolish = it => POLISH.has(KIND[it.kind].key + it.id);
 // Grey check: the card shows the owner's new reference and no model is built from it yet (owner 2026-12-10).
 // Once a model lands, put the card in READY: the green or yellow mark then wins over the grey one.
