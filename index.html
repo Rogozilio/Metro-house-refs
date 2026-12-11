@@ -850,7 +850,8 @@ const LAB3D_PROPS = { fire_hydrant: { page: "hydrant-3d.html", label: "3D · н�
   stone_fountain: { page: "stone-fountain-3d.html", label: "3D · новая модель из Houdini" },
   cafe_chair: { page: "cafe-chair-3d.html", label: "3D · новая модель из Houdini" },
   merry_go_round: { page: "merry-go-round-3d.html", label: "3D · новая модель из Houdini" },
-  stone_obelisk: { page: "stone-obelisk-3d.html", label: "3D · новая модель из Houdini" } };
+  stone_obelisk: { page: "stone-obelisk-3d.html", label: "3D · новая модель из Houdini" },
+  swing_set: { page: "swing-set-3d.html", label: "3D · новая модель из Houdini" } };
 function labOf(it) { return (it.kind === "props" ? LAB3D_PROPS : LAB3D)[it.id]; }
 // Ready refs: the Houdini model is built from the card's CURRENT main picture. Not derived from LAB3D on purpose:
 // the Houdini hydrant was built from an older picture than both hydrant cards show now.
@@ -858,11 +859,11 @@ function labOf(it) { return (it.kind === "props" ? LAB3D_PROPS : LAB3D)[it.id]; 
 const READY = new Set(["h:stilt_shack", "h:park_cafe", "h:cinderblock_hut", "h:stacked_shack", "h:tapered_ivory_tower_mcp",
   "h:fire_station", "h:police_station", "h:stone_church", "h:red_brick_four_storey_townhouse_clean", "h:strip_mall",
   "h:federal_painted_row", "p:residential_mailbox", "h:amber-bay-building-2", "p:residential_trash_bin", "h:gas_station", "h:supermarket", "p:residential_fire_hydrant", "h:hospital",
-  "p:iambird_hatchback_blue", "p:iambird_hatchback_pink", "p:iambird_wagon_green", "p:iambird_wagon_purple", "p:iambird_police_car", "p:iambird_taxi", "p:iambird_ice_cream_van", "p:iambird_van_blue", "p:iambird_van_orange", "p:picnic_table", "p:residential_street_lamp", "h:yellow_three_storey_shop_mcp", "h:ochre-quoin-house", "p:residential_traffic_light", "p:playground_slide", "h:brownstone_row", "p:residential_park_bench", "h:red_two_storey_house_mcp", "h:bowfront_limestone_row", "h:brick_school", "h:park_stage", "h:orangery", "h:park_museum", "p:equestrian_statue", "p:stone_fountain", "p:cafe_chair", "p:merry_go_round", "p:stone_obelisk"]);
+  "p:iambird_hatchback_blue", "p:iambird_hatchback_pink", "p:iambird_wagon_green", "p:iambird_wagon_purple", "p:iambird_police_car", "p:iambird_taxi", "p:iambird_ice_cream_van", "p:iambird_van_blue", "p:iambird_van_orange", "p:picnic_table", "p:residential_street_lamp", "h:yellow_three_storey_shop_mcp", "h:ochre-quoin-house", "p:residential_traffic_light", "p:playground_slide", "h:brownstone_row", "p:residential_park_bench", "h:red_two_storey_house_mcp", "h:bowfront_limestone_row", "h:brick_school", "h:park_stage", "h:orangery", "h:park_museum", "p:equestrian_statue", "p:stone_fountain", "p:cafe_chair", "p:merry_go_round", "p:stone_obelisk", "p:swing_set"]);
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
-const POLISH = new Set([]);
+const POLISH = new Set(["p:swing_set"]);
 const isPolish = it => POLISH.has(KIND[it.kind].key + it.id);
 // Grey check: the card shows the owner's new reference and no model is built from it yet (owner 2026-12-10).
 // Once a model lands, put the card in READY: the green or yellow mark then wins over the grey one.
