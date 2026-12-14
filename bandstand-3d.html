@@ -471,16 +471,19 @@ function layout(resetCamera) {
   }
 }
 
-// Ways to light a model: the game's (colour x vertex light), PBR (the GLB's materials under a sun), baked
+// Ways to light a model: the game's (LOD0: colour x the light map, as the game draws a light-mapped house; LOD1/2:
+// colour x vertex light), PBR (the GLB's materials under a sun), baked
 // (colour x the light map: a basic material takes its light map as its only light), the normal map.
 function applyLight(shown) {
   const withPbr = shown.filter(it => it.v.pbr);
   const mode = withPbr.length ? state.light : "game";
   items.forEach(it => it.holder.traverse(o => {
     if (!o.isMesh || !o.userData.mats) return;
-    o.material = o.userData.mats[it.v.pbr ? mode : "game"] || o.userData.mats.game;
+    // "game": LOD0 takes the light-map material (what the game draws), the other levels their vertex light
+    const want = it.v.pbr ? (mode === "game" ? "baked" : mode) : "game";
+    o.material = o.userData.mats[want] || o.userData.mats.game;
     // the light map is a light of its own too: it takes the pigment, not pigment x baked vertex light
-    const lit = mode === "pbr" || (mode === "baked" && o.material !== o.userData.mats.game);
+    const lit = mode === "pbr" || ((mode === "baked" || mode === "game") && o.material !== o.userData.mats.game);
     const geo = o.userData.geos[it.v.pbr && lit ? "pbr" : "game"];
     if (o.geometry !== geo) o.geometry = geo;
   }));
@@ -509,7 +512,7 @@ function applyLight(shown) {
     : mode === "pbr" ? withPbr[0].v.pbr.note
     : mode === "baked" ? "Цвет × карта света (AO + солнце + небо), без источников в сцене. Карта лежит на LOD0."
     : mode === "normals" ? "Карты нормалей на модели, без света: швы кирпича и края камней — канавки, краска гладкая."
-    : "Цвет × свет в вершинах: так дом рисует игра.";
+    : "Цвет × карта света на LOD0: так дом рисует игра. LOD1/2 здесь — свет в вершинах.";
   document.querySelectorAll("#lightseg button[data-light]").forEach(b => { b.disabled = !withPbr.length && b.dataset.light !== "game"; });
 }
 // "Сетка": the triangles' edges over whatever light is on. Every model mesh gets a wireframe twin on its own
