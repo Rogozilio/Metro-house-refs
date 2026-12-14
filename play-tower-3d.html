@@ -197,24 +197,24 @@ body.embed .seg button { font-size: 12px; padding: 4px 9px; }
 
   <h2>Сравнение с референсом</h2>
   <div class="shots" style="grid-template-columns: 1fr;">
-    <figure style="margin:0"><img src="lab/play-tower/img/compare.webp" alt="Реф и рендер экспорта"><figcaption>Реф и рендер экспортированного скина, как в игре (цвет × запечённый свет), с камеры рефа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/crops.webp" alt="Навес, площадка, лестница и труба"><figcaption>В каждой паре слева референс, справа модель.</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/compare.webp?v=p4" alt="Реф и рендер экспорта"><figcaption>Реф и рендер экспортированного скина, как в игре (цвет × запечённый свет), с камеры рефа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/crops.webp?v=p4" alt="Навес, площадка, лестница и труба"><figcaption>В каждой паре слева референс, справа модель.</figcaption></figure>
   </div>
 
   <h2>Со всех сторон</h2>
   <div class="shots" style="grid-template-columns: 1fr 1fr 1fr;">
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y000.webp" alt="Спереди"><figcaption>Спереди</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y045.webp" alt="Спереди справа"><figcaption>Спереди справа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y090.webp" alt="Справа"><figcaption>Справа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y135.webp" alt="Сзади справа"><figcaption>Сзади справа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y180.webp" alt="Сзади"><figcaption>Сзади</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y225.webp" alt="Сзади слева"><figcaption>Сзади слева</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y270.webp" alt="Слева"><figcaption>Слева</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y315.webp" alt="Спереди слева"><figcaption>Спереди слева</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_above.webp" alt="Сверху"><figcaption>Сверху</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_low.webp" alt="Снизу"><figcaption>Снизу</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_lod1_y030.webp" alt="LOD1"><figcaption>LOD1</figcaption></figure>
-    <figure style="margin:0"><img src="lab/play-tower/img/view_lod2_y030.webp" alt="LOD2"><figcaption>LOD2</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y000.webp?v=p4" alt="Спереди"><figcaption>Спереди</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y045.webp?v=p4" alt="Спереди справа"><figcaption>Спереди справа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y090.webp?v=p4" alt="Справа"><figcaption>Справа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y135.webp?v=p4" alt="Сзади справа"><figcaption>Сзади справа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y180.webp?v=p4" alt="Сзади"><figcaption>Сзади</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y225.webp?v=p4" alt="Сзади слева"><figcaption>Сзади слева</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y270.webp?v=p4" alt="Слева"><figcaption>Слева</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_side_y315.webp?v=p4" alt="Спереди слева"><figcaption>Спереди слева</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_above.webp?v=p4" alt="Сверху"><figcaption>Сверху</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_low.webp?v=p4" alt="Снизу"><figcaption>Снизу</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_lod1_y030.webp?v=p4" alt="LOD1"><figcaption>LOD1</figcaption></figure>
+    <figure style="margin:0"><img src="lab/play-tower/img/view_lod2_y030.webp?v=p4" alt="LOD2"><figcaption>LOD2</figcaption></figure>
   </div>
 
   <footer>Модель собрана в Houdini. Для просмотра в браузере подготовлены три уровня детализации в формате GLB.</footer>
@@ -229,12 +229,12 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const BASE = "lab/play-tower/";
-const MODELVER = "p3";
+const MODELVER = "p4";
 const REF = {"yellow": [251, 192, 7], "red": [227, 44, 38], "green": [33, 60, 42], "olive": [115, 134, 73], "wood": [216, 130, 50], "cedar": [194, 89, 41], "steel": [186, 177, 162], "boot": [101, 87, 79]};
 const ZONE_NAMES = {"yellow": "Крыша", "red": "Горка", "wood": "Каркас", "cedar": "Ступени", "green": "Ограждение", "olive": "Поручни", "steel": "Крепёж", "boot": "Опоры"};
 const LPVER = "lods3";
 const V = [
-  {"id": "shack", "file": "houdini_tube_slide", "broken": null, "n": 1, "name": "Игровая башня", "tag": "Houdini · дерево и пластик", "cost": "локальная сборка", "paid": false, "unity": false, "like": "Силуэты совпадают на 88% по метрике IoU.", "close": "Видны стыки секций, крепления и волокна дерева.", "param": "Размеры башни, лестницы и трубы задаются в CTRL.", "lods": [15463, 7586, 5930], "lodsNote": "В веб-версии допуски упрощения составляют 2, 4,5 и 6 мм.", "how": "Пять ступеней ведут на деревянную площадку. Спуск поворачивает вправо от башни и заканчивается открытым лотком.", "steps": ["Камеру выставили по стойкам и краям настила. Высота площадки по оценке составляет 1,16 м.", "Каркас, лестницу, навес и полую трубу построили в Houdini. Скрытые грани восстановили по видимым деталям.", "Для дерева и окрашенных поверхностей подготовили отдельные текстуры. Цвета сверили с референсом по восьми зонам."], "tools": "Houdini, Blender", "time": "около 15 минут на модель и экспорт", "texel": "В среднем 1 020 пикселей на метр", "zones": {"yellow": [249, 191, 7], "red": [229, 44, 38], "green": [31, 61, 42], "olive": [115, 134, 73], "wood": [212, 131, 49], "cedar": [194, 89, 42], "steel": [190, 174, 164], "boot": [97, 84, 75]}, "zonesNote": "рендер экспортированной модели из Blender и исходная иллюстрация", "pros": ["Открытый вход в трубу и плавный поворот спуска.", "Поручни, рёбра навеса и крепёж смоделированы объёмно."], "cons": ["На LOD2 у креплений трубы местами видны серые пятна."], "improve": ["Уточнить цвет вокруг болтов на дальнем уровне детализации."], "files": ["Tools/Houdini/tube_slide.hip", "Tools/Houdini/tube_slide_src/", "Tools/HouseConstructor/out/tube_slide/export/tube_slide.fbx"], "sheet": "sheet.webp", "sheetCap": "Виды модели из Blender", "extra": [], "pbr": {"tint": true, "sun": [242, 45], "share": 0.55, "sheets": [["paint", "Пластик и краска"], ["timber", "Дерево"]], "derived": "Карты материалов рассчитаны по цветовым текстурам.", "note": "Солнце под углом 45° к горизонту, азимут 242°."}}
+  {"id": "shack", "file": "houdini_tube_slide", "broken": null, "n": 1, "name": "Игровая башня", "tag": "Houdini · дерево и пластик", "cost": "локальная сборка", "paid": false, "unity": false, "like": "Силуэты совпадают на 88% по метрике IoU.", "close": "Оба поручня плавно загибаются к лестнице. Их концы входят в деревянные боковины.", "param": "Размеры башни, лестницы и трубы задаются в CTRL.", "lods": [13875, 7782, 6016], "lodsNote": "В веб-версии допуски упрощения составляют 2, 4,5 и 6 мм.", "how": "Пять ступеней ведут на деревянную площадку. Спуск поворачивает вправо от башни и заканчивается открытым лотком.", "steps": ["Камеру выставили по стойкам и краям настила. Высота площадки по оценке составляет 1,16 м.", "Каркас, лестницу, навес и полую трубу построили в Houdini. Скрытые грани восстановили по видимым деталям.", "Для дерева и окрашенных поверхностей подготовили отдельные текстуры. Цвета сверили с референсом по восьми зонам.", "Убрали участки поручней у стоек башни. Оба конца каждого поручня утопили в дерево."], "tools": "Houdini, Blender", "time": "около 15 минут на модель и экспорт", "texel": "В среднем 1 020 пикселей на метр", "zones": {"yellow": [249, 192, 7], "red": [230, 44, 38], "green": [31, 61, 43], "olive": [116, 136, 74], "wood": [213, 131, 49], "cedar": [194, 89, 42], "steel": [190, 174, 163], "boot": [97, 84, 75]}, "zonesNote": "рендер экспортированной модели из Blender и исходная иллюстрация", "pros": ["Открытый вход в трубу и плавный поворот спуска.", "Поручни, рёбра навеса и крепёж смоделированы объёмно."], "cons": ["На LOD2 у креплений трубы местами видны серые пятна."], "improve": ["Уточнить цвет вокруг болтов на дальнем уровне детализации."], "files": ["Tools/Houdini/tube_slide.hip", "Tools/Houdini/tube_slide_src/", "Tools/HouseConstructor/out/tube_slide/export/tube_slide.fbx"], "sheet": "sheet.webp?v=p4", "sheetCap": "Виды модели из Blender", "extra": [], "pbr": {"tint": true, "sun": [242, 45], "share": 0.55, "sheets": [["paint", "Пластик и краска"], ["timber", "Дерево"]], "derived": "Карты материалов рассчитаны по цветовым текстурам.", "note": "Солнце под углом 45° к горизонту, азимут 242°."}}
 ];
 const SPACING = 17;
 
@@ -245,12 +245,12 @@ function sw(c) { return `<span class="sw" style="background: rgb(${c.join(",")})
 // the PBR maps of a variant: per sheet colour / normal / roughness / metallic, then the two baked maps
 function pbrFigures(v) {
   const kinds = [["", "цвет"], ["_Normal", "нормали"], ["_Roughness", "шероховатость"], ["_Metallic", "металл"]];
-  const fig = (file, cap) => `<figure style="margin:0"><img loading="lazy" src="${BASE}img/pbr/${file}.webp" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+  const fig = (file, cap) => `<figure style="margin:0"><img loading="lazy" src="${BASE}img/pbr/${file}.webp?v=p4" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
   return v.pbr.sheets.map(([sheet, name]) => kinds.map(([suf, kind]) => fig(v.id + "_" + sheet + suf, name + ": " + kind)).join("")).join("")
     + fig(v.id + "_AO", "Запечённое AO (вторая развёртка LOD0)") + fig(v.id + "_Light", "Запечённый свет: AO × солнце × небо");
 }
 function pbrGrid(v) {
-  const cell = (file, cap) => `<figure><img loading="lazy" src="${BASE}img/pbr/${file}.webp" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+  const cell = (file, cap) => `<figure><img loading="lazy" src="${BASE}img/pbr/${file}.webp?v=p4" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
   const kinds = [["", "цвет"], ["_Normal", "нормали"], ["_Roughness", "шерох."], ["_Metallic", "металл"]];
   return `<div class="sub">Карты PBR</div><p class="small">${v.pbr.derived} Свет — переключатель «Свет» выше.</p>`
     + v.pbr.sheets.map(([sheet, nm]) => `<div class="small"><b>${nm}</b></div><div class="pbrgrid">`
