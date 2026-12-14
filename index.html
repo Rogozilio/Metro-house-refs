@@ -845,7 +845,7 @@ const LAB3D_PROPS = { fire_hydrant: { page: "hydrant-3d.html", label: "3D · н�
   merry_go_round: { page: "merry-go-round-3d.html", label: "3D · новая модель из Houdini" },
   stone_obelisk: { page: "stone-obelisk-3d.html", label: "3D · новая модель из Houdini" },
   park_rock_sandstone: { page: "sandstone-3d.html", label: "3D · новая модель из Houdini" },
-  henge_sarsen_a: { page: "sarsen-a-3d.html", label: "3D · новая модель из Houdini" },
+  henge_sarsen_a: { version: "p3", page: "sarsen-a-3d.html", label: "3D · новая модель из Houdini" },
   swing_set: { page: "swing-set-3d.html", label: "3D · новая модель из Houdini" },
   play_tower: { page: "play-tower-3d.html", label: "3D · новая модель из Houdini" },
   drinking_fountain: { page: "drinking-fountain-3d.html", label: "3D · новая модель из Houdini" },
@@ -1394,7 +1394,7 @@ function showView(v) {
   lbImg.parentElement.classList.toggle("is3d", is3d);
   lb3d.hidden = !is3d;
   // the 3D page renders every frame: unload it whenever it is not on screen
-  if (is3d) { const src = lab.page + "?embed=1"; if (!lb3d.src.endsWith(src)) lb3d.src = src; }
+  if (is3d) { const src = lab.page + "?embed=1" + (lab.version ? "&v=" + lab.version : ""); if (!lb3d.src.endsWith(src)) lb3d.src = src; }
   else if (lb3d.src && lb3d.src !== "about:blank") lb3d.src = "about:blank";
   [...lbViews.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === curView)));
   if (is3d) { document.getElementById("lb-tag").hidden = true; return; }
