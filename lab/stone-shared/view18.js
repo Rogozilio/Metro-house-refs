@@ -27,7 +27,7 @@ async function readTexture(file,repeat=false) {
 export async function makeStone(loader,model,root,config) {
   const [g,layers,atlas] = await Promise.all([
     loader.loadAsync(new URL(model+'.glb?v=park18a',folder).href),
-    readTexture('RockLayers.rg8.bin?v=soft1',true),readTexture('RockPacked18.rg8.bin?v=park18a')
+    readTexture('RockLayers.rg8.bin?v=soft1',true),readTexture('RockPacked18.rg8.bin?v=tile18b')
   ]);
   const stone = g.scene;
   const mode = {value:0};
@@ -50,6 +50,7 @@ export async function makeStone(loader,model,root,config) {
       uniform int mode;
       in vec2 packedUV;
       const float repeats[19]=float[19](4.62903646,7.48531457,7.93645436,5.38227092,5.03004468,5.02565666,4.70851107,4.92362007,6.09905018,5.04723091,4.05083544,4.11366870,3.59875561,2.15901347,6.03607725,3.00000000,13.98179664,5.54148636,4.71020106);
+      const float contrast[19]=float[19](0.36,0.38,0.4,0.34,0.33,0.32,0.36,0.33,0.38,0.32,0.75,0.73,0.72,0.68,0.67,0.4,1.0,0.36,0.35);
       out vec4 result;
       void main(){
         vec2 cell = floor(packedUV*4.0);
@@ -61,7 +62,30 @@ export async function makeStone(loader,model,root,config) {
         int idx=int(cell.x+4.0*cell.y);
         vec2 st = 4.0*packedUV-cell;
         vec2 localUV=st*(repeats[idx]*.5);
-        vec2 l=texture(layers,localUV).rg;
+        vec2 l;
+        vec2 du=dx*(repeats[idx]/1024.);
+        vec2 dv=dy*(repeats[idx]/1024.);
+        {
+          // localUV is in metres. Compute gradients before wrapping into the atlas.
+          float span2=max(dot(du,du),dot(dv,dv));
+          vec2 density=vec2(495.,1024.);
+          vec2 lod=clamp(.5*log2(max(vec2(1.),span2*density*density)),0.,4.);
+          vec2 dim=vec2(480.,416.);
+          vec2 start=vec2(1552.,2128.);
+          vec2 px=vec2(1./2048.,1./2944.);
+          vec2 turn=mat2(.8,.6,-.6,.8)*localUV;
+          vec2 a=(start+fract(localUV*density.x/dim)*dim)*px;
+          vec2 b=(start+fract(turn*density.y/dim)*dim)*px;
+          float mineral=textureLod(atlas,a,lod.x).r-128./255.;
+          float strength=contrast[idx];
+          if (idx<=9 || idx==18 || idx==15) {
+            l=textureGrad(layers,localUV,du,dv).rg;
+            l.r*=1.+strength*mineral;
+          } else {
+            float fine=textureLod(atlas,b,lod.y).g-128./255.;
+            l=vec2(.76*(1.+strength*(mineral+fine)),.76);
+          }
+        }
         if(idx==15) d=vec2(140.,64.)/255.;
         if((idx==1 || (idx>=6 && idx<15) || idx>=16) && mip < 1.0) {
           vec2 tc=st*64.;
