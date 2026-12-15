@@ -194,7 +194,7 @@ body.embed .seg button { font-size: 12px; padding: 4px 9px; }
 
   <h2>Сравнение материалов</h2>
   <div class="shots" style="grid-template-columns:1fr">
-    <figure style="margin:0"><img loading="lazy" src="lab/park-boulder/img/shared_pair.webp?v=soft1" alt="Исходная модель и общий материал"><figcaption>Слева исходная модель, справа вариант с общим материалом для 15 камней. Сверху вниз — вид спереди, сзади и с правого торца.</figcaption></figure>
+    <figure style="margin:0"><img loading="lazy" src="lab/park-boulder/img/shared_pair.webp?v=soft1" alt="Исходная модель и общий материал"><figcaption>Слева исходная модель, справа вариант с общим материалом для 18 камней. Сверху вниз — вид спереди, сзади и с правого торца.</figcaption></figure>
   </div>
   <button type="button" class="show3d" data-show="shared">Общий материал в 3D ↑</button>
   <h2>Как сделана исходная модель</h2>
@@ -608,7 +608,7 @@ async function selectStone(id){
     try {
       if (!loadingStone) loadingStone=originalReady.then(async()=>{
         if (!items[0]) throw new Error('Original model unavailable');
-        const mod=await import('./lab/stone-shared/view.js?v=soft1');
+        const mod=await import('./lab/stone-shared/view18.js?v=park18a');
         return mod.makeStone(loader,stone.id,items[0].root,stone);
       });
       showStone=await loadingStone;
@@ -635,8 +635,8 @@ async function selectStone(id){
   pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===id));
   if (sharedOn) {
     const box=document.getElementById('info');
-    box.innerHTML='<h3>Общий материал</h3><p>Все 15 камней используют один материал, две текстуры RG8 и один UV-канал. Свет и маска занимают отдельную ячейку атласа.</p>'+
-      '<dl class="facts"><dt>LOD 0 / 1 / 2</dt><dd>'+stone.lods.join(' / ')+'</dd><dt>Обломки</dt><dd>'+stone.pieces+' шт. · seed '+stone.seed+'</dd><dt>Фактура</dt><dd>1024 × 1024 · 1024 текс/м</dd><dt>Атлас</dt><dd>2048 × 2432</dd><dt>Ячейка</dt><dd>512 × 512 · 221 текс/м</dd></dl>'+
+    box.innerHTML='<h3>Общий материал</h3><p>Все 18 камней используют один материал, две текстуры RG8 и один UV-канал. Свет и маска занимают отдельную ячейку атласа.</p>'+
+      '<dl class="facts"><dt>LOD 0 / 1 / 2</dt><dd>'+stone.lods.join(' / ')+'</dd><dt>Обломки</dt><dd>'+stone.pieces+' шт. · seed '+stone.seed+'</dd><dt>Фактура</dt><dd>1024 × 1024 · 1024 текс/м</dd><dt>Атлас</dt><dd>2048 × 2944</dd><dt>Ячейка</dt><dd>512 × 512 · 221 текс/м</dd></dl>'+
       '<p class="small">Для сравнения переключайте варианты. Ракурс и масштаб сохранятся.</p>'+
       '<div class="shots" style="grid-template-columns:1fr"><figure style="margin:0"><img loading="lazy" src="'+BASE+'img/shared_pair.webp?v=soft1" alt="Исходная модель и общий материал"><figcaption>Слева исходная модель, справа общий материал.</figcaption></figure></div>';
   }

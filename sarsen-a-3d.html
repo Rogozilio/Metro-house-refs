@@ -381,7 +381,7 @@ function unlit(root, v) {
   });
 }
 
-Promise.all(V.map((v, i) => loader.loadAsync(BASE + "models/" + v.file + ".glb?v=" + MODELVER).then(g => {
+const originalReady = Promise.all(V.map((v, i) => loader.loadAsync(BASE + "models/" + v.file + ".glb?v=" + MODELVER).then(g => {
   const root = g.scene;
   unlit(root, v);
   const lods = [0, 1, 2].map(l => root.getObjectByName("LOD" + l));
@@ -434,6 +434,7 @@ function layout(resetCamera) {
   applyLight(shown);
   syncWire();
   document.getElementById("tris").textContent = "Треугольники LOD" + state.lod + ": " + shown.map(it => it.v.lods[state.lod]).join("");
+  syncVariant();
   if (resetCamera) {
     const it = shown[0];
     if (state.broken && it.brokenRoot) {
@@ -525,6 +526,99 @@ V.map(v => [v.id, v.name]).forEach(([id, label]) => {
   b.type = "button"; b.dataset.pick = id; b.textContent = label; b.setAttribute("aria-pressed", id === state.pick);
   pick.appendChild(b);
 });
+const stone = {"id": "henge_sarsen_a", "pieces": 10, "seed": 13, "lods": [234, 116, 58], "fragments": 950, "atlasRows": true};
+let sharedOn=false, split=false, showStone, loadingStone, lastLight="game", requestId=0;
+const altButton = document.createElement('button');
+altButton.type='button';
+altButton.dataset.pick='shared';
+altButton.textContent='Общий материал';
+altButton.setAttribute('aria-pressed','false');
+pick.appendChild(altButton);
+const altStatus = document.createElement('span');
+altStatus.className='small';
+altStatus.setAttribute('role','status');
+pick.after(altStatus);
+const pieceBox=document.createElement('div');
+pieceBox.hidden=true;
+pieceBox.innerHTML='<h3>Состояние</h3><div class="seg"><button type="button" data-pieces="0" aria-pressed="true">Целый</button><button type="button" data-pieces="1" aria-pressed="false">Обломки · '+stone.pieces+'</button></div>';
+document.getElementById('lodseg').parentElement.after(pieceBox);
+pieceBox.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if (!b) return;
+  const next=b.dataset.pieces==='1';
+  if(next!==split) camera.position.sub(controls.target).multiplyScalar(next?1.34:1/1.34).add(controls.target);
+  split=next;
+  layout(false);
+});
+const pbrBtn=document.querySelector('[data-light="pbr"]');
+pbrBtn.insertAdjacentHTML('beforebegin','<button type="button" data-light="mask" aria-pressed="false" hidden>Маска</button><button type="button" data-light="checker" aria-pressed="false" hidden>UV-сетка</button>');
+function syncVariant(){
+  if (showStone) showStone(sharedOn,state.lod,split,state.light);
+  pieceBox.hidden=!sharedOn;
+  pieceBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pieces===Number(split)));
+  document.querySelectorAll('#lodseg button').forEach(b=>b.disabled=sharedOn && split);
+  document.querySelectorAll('#lightseg [data-light]').forEach(b=>{
+    if (['mask','checker'].includes(b.dataset.light)) b.hidden=!sharedOn;
+    b.setAttribute('aria-pressed',state.light===b.dataset.light);
+  });
+  pbrBtn.hidden=sharedOn;
+  document.querySelector('[data-light="normals"]').hidden=sharedOn;
+  if (!sharedOn) return;
+  document.getElementById('lightnote').textContent=({
+    game:'Цвет камня и лишайника с запечённым светом.',
+    baked:'Яркость поверхности с запечёнными тенями.',
+    normals:'Рельеф мха и мелких деталей камня.',
+    mask:'Красный — камень, зелёный — лишайник, синий — тёплые оттенки.',
+    checker:'Шахматная сетка для проверки UV. Сторона клетки соответствует 32 текселям, в среднем 3,1 см.'
+  })[state.light];
+  document.getElementById('tris').textContent=split
+    ? 'Треугольники всех обломков — '+stone.fragments
+    : 'Треугольники LOD'+state.lod+': '+stone.lods[state.lod];
+}
+async function selectStone(id){
+  const ticket=++requestId;
+  altStatus.textContent='';
+  if (id==='shared' && !showStone) {
+    altStatus.textContent='Загружаем общий материал…';
+    try {
+      if (!loadingStone) loadingStone=originalReady.then(async()=>{
+        if (!items[0]) throw new Error('Original model unavailable');
+        const mod=await import('./lab/stone-shared/view18.js?v=park18a');
+        return mod.makeStone(loader,stone.id,items[0].root,stone);
+      });
+      showStone=await loadingStone;
+    } catch (e) {
+      loadingStone=null;
+      if (ticket===requestId) altStatus.textContent='Не удалось загрузить второй вариант. Нажмите ещё раз.';
+      console.error(e);
+      return;
+    }
+  }
+  if (ticket!==requestId) return;
+  altStatus.textContent='';
+  if (sharedOn!==(id==='shared')) {
+    if (id==='shared') {
+      lastLight=state.light;
+      if (['pbr','normals'].includes(state.light)) state.light='game';
+    } else {
+      state.light=['mask','checker'].includes(state.light)||['pbr','normals'].includes(lastLight) ? lastLight : state.light;
+    }
+    if(split) camera.position.sub(controls.target).multiplyScalar(1/1.34).add(controls.target);
+    split=false;
+  }
+  sharedOn=id==='shared';
+  setPick('stone');
+  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===id));
+  if (sharedOn) {
+    const box=document.getElementById('info');
+    box.innerHTML='<h3>Общий материал</h3><p>Все 18 камней используют один материал, две текстуры RG8 и один UV-канал. Свет и маска занимают отдельную ячейку атласа.</p>'+
+      '<dl class="facts"><dt>LOD 0 / 1 / 2</dt><dd>'+stone.lods.join(' / ')+'</dd><dt>Обломки</dt><dd>'+stone.pieces+' шт. · seed '+stone.seed+'</dd><dt>Фактура</dt><dd>1024 × 1024 · 1024 текс/м</dd><dt>Атлас</dt><dd>2048 × 2944</dd><dt>Ячейка</dt><dd>512 × 512 · 73 текс/м</dd></dl>'+
+      '<p class="small">Для сравнения переключайте варианты. Ракурс и масштаб сохранятся.</p>'+
+      '<div class="shots" style="grid-template-columns:1fr"><figure style="margin:0"><img loading="lazy" src="'+BASE+'img/shared_pair.webp?v=park18a" alt="Исходная модель и общий материал"><figcaption>Слева исходная модель, справа общий материал.</figcaption></figure></div>';
+  }
+}
+if (new URLSearchParams(location.search).get('variant')==='shared') selectStone('shared');
+
 function renderInfo() {
   const box = document.getElementById("info");
   const full = document.body.classList.contains("embed") ? "sarsen-a-3d.html" : "";
@@ -563,11 +657,11 @@ function setPick(id) {
   document.getElementById("info").scrollTop = 0;
   layout(false);
 }
-pick.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPick(b.dataset.pick); });
+pick.addEventListener("click", e => { const b = e.target.closest("button"); if (b) selectStone(b.dataset.pick); });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-show]");
   if (!b) return;
-  setPick(b.dataset.show);
+  selectStone(b.dataset.show);
   stage.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 document.getElementById("stateseg").addEventListener("click", async e => {
