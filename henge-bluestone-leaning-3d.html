@@ -163,7 +163,7 @@ body.embed .seg button { font-size: 12px; padding: 4px 9px; }
       <div class="hint">Тяните — вращать · колесо или щипок — зум · правой кнопкой — сдвиг</div>
     </div>
     <div class="side">
-      <div class="panel"><h3>Референс</h3><img class="refimg" src="lab/henge-bluestone-leaning/img/reference.webp?v=flower2" alt="Референс наклонного синего камня"></div>
+      <div class="panel"><h3>Референс</h3><img class="refimg" src="lab/henge-bluestone-leaning/img/reference.webp?v=flower3" alt="Референс наклонного синего камня"></div>
       <div class="panel ctl">
         <div><h3>Вариант</h3><div class="seg" id="pick" role="group" aria-label="Вариант"></div></div>
         <div><h3>LOD</h3><div class="seg" id="lodseg" role="group" aria-label="LOD">
@@ -195,24 +195,27 @@ body.embed .seg button { font-size: 12px; padding: 4px 9px; }
   <h2>Как сделана</h2>
   <div class="cards" id="cards"></div>
 
-  <h2>Детали против рефа</h2>
+  <h2>Сравнение с референсом</h2>
   <div class="shots" style="grid-template-columns: 1fr;">
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/compare.webp?v=flower2" alt="Реф и рендер экспорта"><figcaption>Реф и рендер экспортированного скина, как в игре (цвет × запечённый свет), с камеры рефа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/crops.webp?v=flower2" alt="Верхушка, грани и основание"><figcaption>Верхушка, грани и основание. В каждой паре слева референс, справа модель.</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/compare.webp?v=flower3" alt="Реф и рендер экспорта"><figcaption>Реф и рендер экспортированного скина, как в игре (цвет × запечённый свет), с камеры рефа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/crops.webp?v=flower3" alt="Верхушка, грани и основание"><figcaption>Верхушка, грани и основание. В каждой паре слева референс, справа модель.</figcaption></figure>
   </div>
-
+  <h2 id="smoothing">Переход между гранями</h2>
+  <div class="shots" style="grid-template-columns: 1fr;">
+    <figure style="margin:0"><img loading="lazy" src="lab/henge-bluestone-leaning/img/side_compare.webp?v=flower3" alt="Вид сбоку до и после сглаживания"><figcaption>Слева исходная версия с углом сглаживания 24°. Справа угол увеличен до 45°, а цвета вершин смешаны вдоль ребра. Геометрия и ракурс одинаковы.</figcaption></figure>
+  </div>
   <h2>Со всех сторон</h2>
   <div class="shots" style="grid-template-columns: 1fr 1fr 1fr;">
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y000.webp?v=flower2" alt="Спереди"><figcaption>Спереди</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y045.webp?v=flower2" alt="Спереди справа"><figcaption>Спереди справа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y090.webp?v=flower2" alt="Справа"><figcaption>Справа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y135.webp?v=flower2" alt="Сзади справа"><figcaption>Сзади справа</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y180.webp?v=flower2" alt="Сзади"><figcaption>Сзади</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y270.webp?v=flower2" alt="Слева"><figcaption>Слева</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_above.webp?v=flower2" alt="Сверху"><figcaption>Сверху</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_low.webp?v=flower2" alt="Снизу"><figcaption>Снизу</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_lod1_y030.webp?v=flower2" alt="LOD1"><figcaption>LOD1</figcaption></figure>
-    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_lod2_y030.webp?v=flower2" alt="LOD2"><figcaption>LOD2</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y000.webp?v=flower3" alt="Спереди"><figcaption>Спереди</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y045.webp?v=flower3" alt="Спереди справа"><figcaption>Спереди справа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y090.webp?v=flower3" alt="Справа"><figcaption>Справа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y135.webp?v=flower3" alt="Сзади справа"><figcaption>Сзади справа</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y180.webp?v=flower3" alt="Сзади"><figcaption>Сзади</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_side_y270.webp?v=flower3" alt="Слева"><figcaption>Слева</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_above.webp?v=flower3" alt="Сверху"><figcaption>Сверху</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_low.webp?v=flower3" alt="Снизу"><figcaption>Снизу</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_lod1_y030.webp?v=flower3" alt="LOD1"><figcaption>LOD1</figcaption></figure>
+    <figure style="margin:0"><img src="lab/henge-bluestone-leaning/img/view_lod2_y030.webp?v=flower3" alt="LOD2"><figcaption>LOD2</figcaption></figure>
   </div>
 
   <footer>Модель: Houdini → Blender → разрушение SlopMachine → FBX, сюда — тот же скин в GLB. Цвета зон — медианы рендера экспортированного скина в Blender против медиан тех же зон рефа; рендер снят камерой рефа, зоны совпадают пиксель в пиксель.</footer>
@@ -227,12 +230,12 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const BASE = "lab/henge-bluestone-leaning/";
-const MODELVER = "flower2";
+const MODELVER = "flower3";
 const REF = {"crown":[205,183,160],"face":[107,115,114],"moss":[125,123,75],"flowers":[163,155,139]};
 const ZONE_NAMES = {"crown":"Верхушка","face":"Передняя грань","moss":"Мох","flowers":"Цветы"};
 const LPVER = "lods3";
 const V = [
-  {"id": "shack", "file": "houdini_flower_stone", "broken": null, "n": 1, "name": "Камень с цветами", "tag": "Houdini · минеральная текстура и цвет вершин", "cost": "без платных вызовов", "paid": false, "unity": false, "like": "наклон вправо, тёплая кромка и четыре цветка", "close": "у верхнего цветка шесть лепестков, у трёх нижних по пять", "param": "сечения камня, рельеф и расположение цветов", "lods": [3130, 906, 640], "lodsNote": "0 / 1 / 2 · 3 130 / 906 / 640 треугольников", "how": "Контур камня построен по сечениям с разной шириной и смещением центра. Цвет и рельеф лепестков запечены в BaseColor.", "steps": ["По силуэту на референсе определили ширину сечений и наклон камня. Глубину и форму обратной стороны подобрали по видимым граням.", "Для каждого уровня детализации выделили два участка текстуры под верхний цветок и группу у основания.", "Рельеф цветов запекли на GPU. В игре цветы используют тот же материал, что и камень, без дополнительной геометрии и карты нормалей.", "Проверили силуэт, цвет, развёртку и обломки. Для разрушения в игре подготовили 10 кусков с seed 1."], "tools": "Houdini 22, Python, Blender, SlopMachine", "time": "46 секунд на финальный проход", "texel": "в среднем 1 017 пикселей на метр · один лист 2048 × 2048", "zones": {"crown": [203, 182, 159], "face": [109, 117, 116], "moss": [123, 121, 70], "flowers": [167, 159, 143]}, "zonesNote": "Медианы RGB в одинаковых областях референса и рендера.", "pros": ["Цветы сохраняются на всех трёх уровнях детализации и на обломках", "Один материал для всего камня"], "cons": ["В браузере показан целый камень. Обломки входят в игровой экспорт."], "improve": ["Проверка в Unity"], "files": ["Tools/Houdini/flower_stone_src/"], "sheet": "sheet.webp?v=flower2", "sheetCap": "Сравнение силуэтов с камеры референса", "extra": [["sheets.webp?v=flower2", "Текстура камня с шестью участками для цветов"]], "pbr": {"tint": true, "sun": [188, 39], "share": 0.27, "sheets": [["stone", "Камень"]], "derived": "Дополнительные карты используются в режиме PBR веб-просмотрщика.", "note": "Динамический свет с тенями и отражениями. Направление солнца 188°, высота 39°."}}
+  {"id": "shack", "file": "houdini_flower_stone", "broken": null, "n": 1, "name": "Камень с цветами", "tag": "Houdini · минеральная текстура и цвет вершин", "cost": "без платных вызовов", "paid": false, "unity": false, "like": "наклон вправо, тёплая кромка и четыре цветка", "close": "у верхнего цветка шесть лепестков, у трёх нижних по пять", "param": "сечения камня, рельеф и расположение цветов", "lods": [3130, 906, 640], "lodsNote": "0 / 1 / 2 · 3 130 / 906 / 640 треугольников", "how": "Контур камня построен по сечениям с разной шириной и смещением центра. Цвет и рельеф лепестков запечены в BaseColor.", "steps": ["По силуэту на референсе определили ширину сечений и наклон камня. Глубину и форму обратной стороны подобрали по видимым граням.", "На стыке серой и песочной граней плавно смешали цвета вершин и увеличили угол сглаживания с 24° до 45°. Для каждого уровня детализации выделили два участка текстуры под верхний цветок и группу у основания.", "Рельеф цветов запекли на GPU. В игре цветы используют тот же материал, что и камень, без дополнительной геометрии и карты нормалей.", "Проверили силуэт, цвет, развёртку и обломки. Для разрушения в игре подготовили 10 кусков с seed 1."], "tools": "Houdini 22, Python, Blender, SlopMachine", "time": "41 секунда на финальный проход", "texel": "в среднем 1 017 пикселей на метр · один лист 2048 × 2048", "zones": {"crown": [203, 182, 159], "face": [109, 117, 116], "moss": [123, 121, 70], "flowers": [167, 159, 143]}, "zonesNote": "Медианы RGB в одинаковых областях референса и рендера.", "pros": ["Цветы сохраняются на всех трёх уровнях детализации и на обломках", "Один материал для всего камня"], "cons": ["В браузере показан целый камень. Обломки входят в игровой экспорт."], "improve": ["Проверка в Unity"], "files": ["Tools/Houdini/flower_stone_src/"], "sheet": "sheet.webp?v=flower3", "sheetCap": "Сравнение силуэтов с камеры референса", "extra": [["sheets.webp?v=flower3", "Текстура камня с шестью участками для цветов"]], "pbr": {"tint": true, "sun": [188, 39], "share": 0.27, "sheets": [["stone", "Камень"]], "derived": "Дополнительные карты используются в режиме PBR веб-просмотрщика.", "note": "Динамический свет с тенями и отражениями. Направление солнца 188°, высота 39°."}}
 ];
 const SPACING = 17;
 
@@ -243,12 +246,12 @@ function sw(c) { return `<span class="sw" style="background: rgb(${c.join(",")})
 // the PBR maps of a variant: per sheet colour / normal / roughness / metallic, then the two baked maps
 function pbrFigures(v) {
   const kinds = [["", "цвет"], ["_Normal", "нормали"], ["_Roughness", "шероховатость"], ["_Metallic", "металл"]];
-  const fig = (file, cap) => `<figure style="margin:0"><img loading="lazy" src="${BASE}img/pbr/${file}.webp?v=flower2" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+  const fig = (file, cap) => `<figure style="margin:0"><img loading="lazy" src="${BASE}img/pbr/${file}.webp?v=flower3" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
   return v.pbr.sheets.map(([sheet, name]) => kinds.map(([suf, kind]) => fig(v.id + "_" + sheet + suf, name + ": " + kind)).join("")).join("")
     + fig(v.id + "_AO", "Запечённое AO (вторая развёртка LOD0)") + fig(v.id + "_Light", "Запечённый свет: AO × солнце × небо");
 }
 function pbrGrid(v) {
-  const cell = (file, cap) => `<figure><img loading="lazy" src="${BASE}img/pbr/${file}.webp?v=flower2" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+  const cell = (file, cap) => `<figure><img loading="lazy" src="${BASE}img/pbr/${file}.webp?v=flower3" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
   const kinds = [["", "цвет"], ["_Normal", "нормали"], ["_Roughness", "шерох."], ["_Metallic", "металл"]];
   return `<div class="sub">Карты PBR</div><p class="small">${v.pbr.derived} Свет — переключатель «Свет» выше.</p>`
     + v.pbr.sheets.map(([sheet, nm]) => `<div class="small"><b>${nm}</b></div><div class="pbrgrid">`
@@ -296,7 +299,7 @@ for (const v of V) {
     </div>
     <div class="shots">
       <figure style="margin:0"><img loading="lazy" src="${BASE}img/${v.sheet}${v.id === "lp3" ? "?v=" + LPVER : ""}" alt="${v.sheetCap}"><figcaption>${v.sheetCap}</figcaption></figure>
-      ${v.unity === false ? "" : `<figure style="margin:0"><img loading="lazy" src="${BASE}img/unity_close_${v.id}.webp?v=flower2" alt="Вблизи в Unity"><figcaption>Вблизи в Unity</figcaption></figure>`}
+      ${v.unity === false ? "" : `<figure style="margin:0"><img loading="lazy" src="${BASE}img/unity_close_${v.id}.webp?v=flower3" alt="Вблизи в Unity"><figcaption>Вблизи в Unity</figcaption></figure>`}
       ${(v.extra || []).map(([f, cap]) => `<figure style="margin:0"><img loading="lazy" src="${BASE}img/${f}${v.id === "lp3" ? "?v=" + LPVER : ""}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join("")}
       ${v.pbr ? pbrFigures(v) : ""}
     </div>`;
