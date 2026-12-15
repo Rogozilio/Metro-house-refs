@@ -26,8 +26,8 @@ async function readTexture(file,repeat=false) {
 
 export async function makeStone(loader,model,root,config) {
   const [g,layers,atlas] = await Promise.all([
-    loader.loadAsync(new URL(model+'.glb?v=sharp1',folder).href),
-    readTexture('RockLayers.rg8.bin?v=sharp1',true),readTexture('RockPacked.rg8.bin?v=sharp1')
+    loader.loadAsync(new URL(model+'.glb?v=soft1',folder).href),
+    readTexture('RockLayers.rg8.bin?v=soft1',true),readTexture('RockPacked.rg8.bin?v=soft1')
   ]);
   const stone = g.scene;
   const mode = {value:0};
