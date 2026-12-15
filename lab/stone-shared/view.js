@@ -5,17 +5,18 @@ async function readTexture(file,repeat=false) {
   const res = await fetch(new URL(file,folder));
   if (!res.ok) throw new Error(file+' '+res.status);
   const bytes=new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  const size=repeat?512:2048;
-  const t=new THREE.DataTexture(bytes.subarray(0,size*size*2),size,size,THREE.RGFormat,THREE.UnsignedByteType);
+  const size=repeat?1024:2048, height=repeat?1024:2432;
+  const t=new THREE.DataTexture(bytes.subarray(0,size*height*2),size,height,THREE.RGFormat,THREE.UnsignedByteType);
   t.internalFormat='RG8';
   t.minFilter=THREE.LinearMipmapLinearFilter;
   t.magFilter=THREE.LinearFilter;
   t.mipmaps=[];
   let offset=0;
-  for(let w=size;w>0;w>>=1){
-    const end=offset+2*w*w;
-    t.mipmaps.push({width:w,height:w,data:bytes.subarray(offset,end)});
+  for(let w=size,h=height;;w=Math.max(1,w>>1),h=Math.max(1,h>>1)){
+    const end=offset+2*w*h;
+    t.mipmaps.push({width:w,height:h,data:bytes.subarray(offset,end)});
     offset=end;
+    if(w===1&&h===1) break;
   }
   if(offset!==bytes.length) throw new Error('Invalid RG8 texture');
   if (repeat) t.wrapS=t.wrapT=THREE.RepeatWrapping;
@@ -25,8 +26,8 @@ async function readTexture(file,repeat=false) {
 
 export async function makeStone(loader,model,root,config) {
   const [g,layers,atlas] = await Promise.all([
-    loader.loadAsync(new URL(model+'.glb?v=rg8m1',folder).href),
-    readTexture('RockLayers.rg8.bin?v=rg8m1',true),readTexture('RockPacked.rg8.bin?v=rg8m1')
+    loader.loadAsync(new URL(model+'.glb?v=sharp1',folder).href),
+    readTexture('RockLayers.rg8.bin?v=sharp1',true),readTexture('RockPacked.rg8.bin?v=sharp1')
   ]);
   const stone = g.scene;
   const mode = {value:0};
@@ -45,7 +46,7 @@ export async function makeStone(loader,model,root,config) {
       }`,
     fragmentShader:`
       precision highp float;
-      uniform sampler2D layers,atlas;
+      uniform highp sampler2D layers,atlas;
       uniform int mode;
       in vec2 packedUV;
       const float repeats[16]=float[16](4.62903646,7.48531457,7.93645436,5.38227092,5.03004468,5.02565666,4.70851107,4.92362007,6.09905018,5.04723091,4.05083544,4.11366870,3.59875561,2.15901347,6.03607725,3.00000000);
@@ -56,10 +57,24 @@ export async function makeStone(loader,model,root,config) {
         vec2 coord = clamp(packedUV,cell*.25+pad,(cell+1.0)*.25-pad);
         vec2 dx=dFdx(packedUV)*2048.0,dy=dFdy(packedUV)*2048.0;
         float mip=min(2.0,.5*log2(max(1.0,max(dot(dx,dx),dot(dy,dy)))));
-        vec2 d=textureLod(atlas,coord,mip).rg;
+        vec2 d=textureLod(atlas,coord*vec2(1.,2048./2432.),mip).rg;
         int idx=int(cell.x+4.0*cell.y);
-        vec2 localUV=(4.0*packedUV-cell)*repeats[idx];
+        vec2 st = 4.0*packedUV-cell;
+        vec2 localUV=st*(repeats[idx]*.5);
         vec2 l=texture(layers,localUV).rg;
+        if(idx==15) d=vec2(140.,64.)/255.;
+        if((idx==1 || (idx>=6 && idx<15)) && mip < 1.0) {
+          vec2 tc=st*64.;
+          ivec2 entry=ivec2(floor(texelFetch(atlas,ivec2(1536)+ivec2(idx%4,idx/4)*64+ivec2(tc),0).rg*255.+.5));
+          if(entry.y>0) {
+            vec2 page = vec2(entry.x % 64,entry.y - 1);
+            vec2 pos = (page*32.+2.+fract(tc)*28.)/vec2(2048.,2432.);
+            float footprint=max(dot(dx,dx),dot(dy,dy));
+            float lod=clamp(.5*log2(max(1.,footprint*12.25)),0.,2.);
+            vec2 fine=textureLod(atlas,pos,lod).rg;
+            d.r+=((entry.x<64?fine.r:fine.g)-128./255.)*(1.-smoothstep(.85,1.9,sqrt(footprint)));
+          }
+        }
         vec3 cold=idx==14 ? vec3(.79,.977,1.) : vec3(.88,.94,1.);
         vec3 mid=idx==14 ? vec3(.962,1.,.945) : vec3(1.,.98,.97);
         vec3 warm=vec3(1.,.889,.752);
@@ -73,7 +88,7 @@ export async function makeStone(loader,model,root,config) {
           rgb=vec3(1.-w-accent,w,accent);
         }
         if(mode==4) {
-          vec2 check=floor(localUV*16.);
+          vec2 check=floor(localUV*32.);
           rgb=mix(vec3(.12,.23,.32),vec3(.85,.93,.95),mod(check.x+check.y,2.));
         }
         result=vec4(clamp(rgb,0.,1.),1.);
