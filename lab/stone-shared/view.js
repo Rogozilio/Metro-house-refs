@@ -4,20 +4,29 @@ const folder = new URL('./',import.meta.url);
 async function readTexture(file,repeat=false) {
   const res = await fetch(new URL(file,folder));
   if (!res.ok) throw new Error(file+' '+res.status);
-  const image = await createImageBitmap(await res.blob(), {
-    imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'
-  });
-  const t = new THREE.Texture(image);
-  t.flipY = false;
+  const bytes=new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const size=repeat?512:2048;
+  const t=new THREE.DataTexture(bytes.subarray(0,size*size*2),size,size,THREE.RGFormat,THREE.UnsignedByteType);
+  t.internalFormat='RG8';
+  t.minFilter=THREE.LinearMipmapLinearFilter;
+  t.magFilter=THREE.LinearFilter;
+  t.mipmaps=[];
+  let offset=0;
+  for(let w=size;w>0;w>>=1){
+    const end=offset+2*w*w;
+    t.mipmaps.push({width:w,height:w,data:bytes.subarray(offset,end)});
+    offset=end;
+  }
+  if(offset!==bytes.length) throw new Error('Invalid RG8 texture');
   if (repeat) t.wrapS=t.wrapT=THREE.RepeatWrapping;
-  t.needsUpdate = true;
+  t.needsUpdate=true;
   return t;
 }
 
 export async function makeStone(loader,model,root,config) {
   const [g,layers,atlas] = await Promise.all([
-    loader.loadAsync(new URL(model+'.glb',folder).href),
-    readTexture('RockLayers.png',true),readTexture('RockPacked.png')
+    loader.loadAsync(new URL(model+'.glb?v=rg8m1',folder).href),
+    readTexture('RockLayers.rg8.bin?v=rg8m1',true),readTexture('RockPacked.rg8.bin?v=rg8m1')
   ]);
   const stone = g.scene;
   const mode = {value:0};
@@ -28,18 +37,18 @@ export async function makeStone(loader,model,root,config) {
       precision highp float;
       uniform mat4 modelViewMatrix,projectionMatrix;
       in vec3 position;
-      in vec2 uv,uv1;
-      out vec2 localUV,packedUV;
+      in vec2 uv;
+      out vec2 packedUV;
       void main(){
-        localUV = 2.0*vec2(uv.x,1.0-uv.y);
-        packedUV = vec2(uv1.x,1.0-uv1.y);
+        packedUV = vec2(uv.x,1.0-uv.y);
         gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);
       }`,
     fragmentShader:`
       precision highp float;
       uniform sampler2D layers,atlas;
       uniform int mode;
-      in vec2 localUV,packedUV;
+      in vec2 packedUV;
+      const float repeats[16]=float[16](4.62903646,7.48531457,7.93645436,5.38227092,5.03004468,5.02565666,4.70851107,4.92362007,6.09905018,5.04723091,4.05083544,4.11366870,3.59875561,2.15901347,6.03607725,3.00000000);
       out vec4 result;
       void main(){
         vec2 cell = floor(packedUV*4.0);
@@ -47,25 +56,26 @@ export async function makeStone(loader,model,root,config) {
         vec2 coord = clamp(packedUV,cell*.25+pad,(cell+1.0)*.25-pad);
         vec2 dx=dFdx(packedUV)*2048.0,dy=dFdy(packedUV)*2048.0;
         float mip=min(2.0,.5*log2(max(1.0,max(dot(dx,dx),dot(dy,dy)))));
-        vec4 d=textureLod(atlas,coord,mip),l=texture(layers,localUV);
+        vec2 d=textureLod(atlas,coord,mip).rg;
         int idx=int(cell.x+4.0*cell.y);
+        vec2 localUV=(4.0*packedUV-cell)*repeats[idx];
+        vec2 l=texture(layers,localUV).rg;
         vec3 cold=idx==14 ? vec3(.79,.977,1.) : vec3(.88,.94,1.);
         vec3 mid=idx==14 ? vec3(.962,1.,.945) : vec3(1.,.98,.97);
         vec3 warm=vec3(1.,.889,.752);
         vec3 moss=(idx==1 || (idx>=6 && idx<=8)) ? vec3(.941,1.,.072) : vec3(.992,.916,.173);
-        float w=clamp(2.*d.a-1.,0.,1.);
-        vec3 tint=mix(mix(mix(cold,mid,clamp(4.*d.a,0.,1.)),warm,clamp(4.*d.a-1.,0.,1.)),moss,w);
-        vec3 rgb=tint*(d.b*mix(l.r,l.g,w)/.76);
-        if(mode==1) rgb=vec3(d.b);
-        if(mode==2) {
-          vec2 xy=d.rg*2.-1.;
-          rgb=vec3(xy,sqrt(max(0.,1.-dot(xy,xy))))*.5+.5;
-        }
+        float w=clamp(2.*d.g-1.,0.,1.);
+        vec3 tint=mix(mix(mix(cold,mid,clamp(4.*d.g,0.,1.)),warm,clamp(4.*d.g-1.,0.,1.)),moss,w);
+        vec3 rgb=tint*(d.r*mix(l.r,l.g,w)/.76);
+        if(mode==1) rgb=vec3(d.r);
         if(mode==3) {
-          float accent=clamp(4.*d.a-1.,0.,1.)-w;
+          float accent=clamp(4.*d.g-1.,0.,1.)-w;
           rgb=vec3(1.-w-accent,w,accent);
         }
-        if(mode==4) rgb=vec3(mix(l.b,l.a,w));
+        if(mode==4) {
+          vec2 check=floor(localUV*16.);
+          rgb=mix(vec3(.12,.23,.32),vec3(.85,.93,.95),mod(check.x+check.y,2.));
+        }
         result=vec4(clamp(rgb,0.,1.),1.);
       }`
   });
@@ -77,7 +87,7 @@ export async function makeStone(loader,model,root,config) {
   });
   stone.traverse(m=>{
     if (!m.isMesh) return;
-    if (!m.geometry.attributes.uv1) throw new Error('UV1');
+    if (!m.geometry.attributes.uv || m.geometry.attributes.uv1) throw new Error('UV0');
     m.material=mat;
     m.userData.mats={game:mat};
     m.userData.geos={game:m.geometry};
@@ -96,6 +106,6 @@ export async function makeStone(loader,model,root,config) {
     root.visible=!active;
     parts.visible=broken;
     nodes.forEach((m,k)=>m.visible=!broken && lod===k);
-    mode.value=({game:0,baked:1,normals:2,mask:3,rough:4})[light] || 0;
+    mode.value=({game:0,baked:1,mask:3,checker:4})[light] || 0;
   };
 }
