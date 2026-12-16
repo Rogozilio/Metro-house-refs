@@ -893,6 +893,7 @@ const READY = new Set(["p:park_boulder", "p:park_rock_cluster", "p:park_standing
   "h:fire_station", "h:police_station", "h:stone_church", "h:red_brick_four_storey_townhouse_clean", "h:strip_mall",
   "h:federal_painted_row", "p:residential_mailbox", "h:amber-bay-building-2", "p:residential_trash_bin", "h:gas_station", "h:supermarket", "p:residential_fire_hydrant", "h:hospital",
   "p:iambird_hatchback_blue", "p:iambird_hatchback_pink", "p:iambird_wagon_green", "p:iambird_wagon_purple", "p:iambird_police_car", "p:iambird_taxi", "p:iambird_ice_cream_van", "p:iambird_van_blue", "p:iambird_van_orange", "p:picnic_table", "p:residential_street_lamp", "h:yellow_three_storey_shop_mcp", "h:ochre-quoin-house", "p:residential_traffic_light", "p:playground_slide", "h:brownstone_row", "p:residential_park_bench", "h:red_two_storey_house_mcp", "h:bowfront_limestone_row", "h:brick_school", "h:park_stage", "h:orangery", "h:park_museum", "p:equestrian_statue", "p:stone_fountain", "p:cafe_chair", "p:merry_go_round", "p:stone_obelisk", "p:swing_set", "p:drinking_fountain", "p:rose_pergola", "p:play_tower", "p:cafe_table", "p:park_lamp", "p:stage_bench", "p:seesaw", "h:bandstand", "p:grand_fountain", "p:park_rock_slab", "h:twin_towers_skybridge", "h:banded_glass_tower"]);
+READY.add("h:stepped_deco_tower");
 READY.add("h:copper_roof_brick_tower");
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
