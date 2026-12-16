@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v13H4z' fill='%231c6c87'/%3E%3C/svg%3E">
+<title>Ступенчатая башня ар-деко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #eef1f5; --panel: #ffffff; --fg: #17202b; --muted: #5a6575; --line: #d4dae3;
+  --accent: #1c6c87; --shade: rgba(23, 32, 43, 0.14);
+  --stage: #e3e8ee; --stage-ink: #1b2531;
+  --free: #2f7d4f; --paid: #a3561c;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10151c; --panel: #171e27; --fg: #e5eaf1; --muted: #93a0b1; --line: #263140;
+    --accent: #62b8d2; --shade: rgba(0, 0, 0, 0.35); --stage: #2a313b; --stage-ink: #eef2f6;
+    --free: #6cc493; --paid: #e29a5f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; display: block; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: var(--accent); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 0 6px; }
+.back { font-size: 13px; text-decoration: none; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+.back:hover { color: var(--fg); }
+.eyebrow { margin: 18px 0 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 3.4vw, 34px); line-height: 1.15; margin: 0 0 10px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 20px; margin: 40px 0 12px; }
+.lead { max-width: 760px; color: var(--muted); margin: 0 0 22px; }
+.lead b { color: var(--fg); font-weight: 600; }
+
+.viewer { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: stretch; }
+@media (max-width: 900px) { .viewer { grid-template-columns: 1fr; } }
+.stage { position: relative; background: var(--stage); border-radius: 14px; overflow: hidden; min-height: 460px; height: 64vh; max-height: 720px; touch-action: none; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.tag { position: absolute; transform: translate(-50%, -100%); background: rgba(16, 20, 27, .86); color: #fff; font-size: 12px; line-height: 1.25; padding: 5px 9px; border-radius: 7px; white-space: nowrap; text-align: center; }
+.tag b { font-weight: 600; }
+.tag span { display: block; font-size: 11px; opacity: .75; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--stage-ink); opacity: .65; pointer-events: none; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stage-ink); font-size: 14px; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.panel h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.refimg { border-radius: 9px; background: #eef1f5; }
+.ctl { display: flex; flex-direction: column; gap: 10px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.small { font-size: 12px; color: var(--muted); margin: 0; }
+.info { font-size: 13px; line-height: 1.5; }
+.info h3 { margin: 0 0 6px; }
+.info p { margin: 0 0 8px; }
+.info ol, .info ul { margin: 0 0 8px; padding-left: 18px; }
+/* ?embed=1: inside the moodboard's viewer, only the 3D stage and its controls */
+body.embed { background: transparent; overflow: hidden; }
+body.embed .wrap { max-width: none; padding: 0; }
+body.embed .wrap > :not(.viewer) { display: none; }
+body.embed .viewer { height: 100vh; grid-template-columns: minmax(0, 1fr) clamp(280px, 34%, 400px); gap: 0; }
+body.embed .stage { height: 100%; max-height: none; min-height: 0; border-radius: 16px 0 0 16px; }
+body.embed .side { background: var(--panel); border-radius: 0 16px 16px 0; padding: 10px; gap: 10px; overflow-y: auto; }
+body.embed .panel { border: 0; padding: 0; }
+/* the moodboard shows the reference on its own button: in the embed the side column is controls + description */
+body.embed .side .panel:first-child { display: none; }
+body.embed .seg button { font-size: 12px; padding: 4px 9px; }
+@media (max-width: 700px) {
+  body.embed .viewer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  body.embed .stage { border-radius: 16px 16px 0 0; }
+  body.embed .side { border-radius: 0 0 16px 16px; max-height: 50vh; }
+}
+body:not(.embed) .refimg {height: min(28vh,245px); width:100%; object-fit:contain; padding:6px;}
+.stage {height: min(76vh,820px); max-height: none;}
+.wrap {padding-bottom:24px}
+@media (max-width:900px){body:not(.embed) .side .panel:first-child{order:2}.stage{height:60vh;min-height:320px}}
+@media (max-width:700px){body.embed .hint{display:none}body.embed .side{max-height:42vh}.side h3{margin-bottom:4px}}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#10151c}}
+
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script>if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");</script>
+<main class="wrap">
+  <div class="top"><a class="back" href="./#ref-stepped-deco-tower">← К карточке в мудборде</a></div>
+  <p class="eyebrow">We Are Destroyers · Downtown</p>
+  <h1>Ступенчатая башня ар-деко</h1>
+  <p class="lead">Сравните три уровня детализации башни с одного ракурса. На первом видны оконные откосы и выступающие рёбра, на дальнем рисунок фасада передаёт текстура.</p>
+  <section class="viewer" aria-label="3D-просмотр">
+    <div class="stage" id="stage">
+      <div class="loading" id="loading" role="status">Загрузка модели…</div>
+      <div class="hint">Вращайте мышью или пальцем · Масштаб меняется колесом или щипком</div>
+    </div>
+    <aside class="side">
+      <div class="panel"><h3>Референс</h3><img class="refimg" src="img/stepped_deco_tower.webp" alt="Исходный рисунок башни ар-деко"></div>
+      <div class="panel ctl">
+        <div><h3>Детализация</h3><div class="seg" id="lodseg" role="group" aria-label="Уровень детализации">
+          <button data-lod="0" aria-pressed="true">LOD0</button>
+          <button data-lod="1" aria-pressed="false">LOD1</button>
+          <button data-lod="2" aria-pressed="false">LOD2</button>
+        </div></div>
+        <p class="small" id="tris" aria-live="polite"></p>
+        <div><h3>Отображение</h3><div class="seg" id="lightseg" role="group" aria-label="Материал">
+          <button data-mode="studio" aria-pressed="true">Студия</button>
+          <button data-mode="flat" aria-pressed="false">Без света</button>
+          <button data-mode="normals" aria-pressed="false">Нормали</button>
+          <button id="wirebtn" aria-pressed="false">Сетка</button>
+        </div></div>
+        <div class="seg">
+          <button id="spin" aria-pressed="false">Автовращение</button>
+          <button id="reset">Исходный вид</button>
+        </div>
+      </div>
+      <div class="panel info">
+        <h3>Модель в Unity</h3>
+        <p><b>60 м</b> в высоту · 16,6 × 12,4 м в плане</p>
+        <p>Два этажа у основания, 12 типовых этажей и ступенчатое завершение с латунным шпилем.</p>
+        <p>В игре башня разбивается на 475 фрагментов. Здесь показана целая модель.</p>
+        <code>art_deco_corner</code>
+      </div>
+    </aside>
+  </section>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const get = id => document.getElementById(id);
+const stage = get("stage");
+const loading = get("loading");
+async function init() {
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,500);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.minZoom = .5;
+  controls.maxZoom = 24;
+  controls.autoRotateSpeed = .9;
+  const sun = new THREE.DirectionalLight(0xfff8ee, 2.15);
+  sun.position.set(-5,9,6);
+  scene.add(sun, new THREE.HemisphereLight(0xf4f8ff,0xffeee0,2.4));
+  const {scene:building} = await new GLTFLoader().loadAsync("lab/stepped-deco-tower/models/art_deco_corner.glb");
+  scene.add(building);
+  const levels = [0,1,2].map(n => building.getObjectByName("original_LOD" + n));
+  const studio = levels[0].material;
+  studio.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const materials = { studio, flat:new THREE.MeshBasicMaterial({map:studio.map}), normals:new THREE.MeshNormalMaterial() };
+  const wire = new THREE.MeshBasicMaterial({color:0x112230,wireframe:true,transparent:true,opacity:.6,depthWrite:false});
+  for (const mat of Object.values(materials)) {
+    mat.polygonOffset = true;
+    mat.polygonOffsetFactor = 1;
+    mat.polygonOffsetUnits = 1;
+  }
+  for (const mesh of levels) {
+    const edges = new THREE.Mesh(mesh.geometry, wire);
+    edges.visible = false;
+    mesh.add(edges);
+  }
+  function draw() { renderer.render(scene,camera); }
+  function resize() {
+    const w=stage.clientWidth, h=stage.clientHeight;
+    if (!w || !h) return;
+    const aspect=w/h, half=Math.max(35,12.5/aspect);
+    Object.assign(camera,{top:half,bottom:-half,left:-half*aspect,right:half*aspect});
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+    draw();
+  }
+  function select(index) {
+    levels.forEach((mesh,i) => mesh.visible = i===index);
+    const count = levels[index].geometry.index.count/3;
+    get("tris").textContent = "Треугольников — " + count.toLocaleString("ru-RU");
+    draw();
+  }
+  function group(id,attribute,action) {
+    const buttons = get(id).querySelectorAll("[data-"+attribute+"]");
+    buttons.forEach(btn => btn.onclick=()=>{
+      buttons.forEach(b=>b.setAttribute("aria-pressed",b===btn));
+      action(btn.dataset[attribute]);
+      draw();
+    });
+  }
+  group("lodseg","lod",value=>select(Number(value)));
+  group("lightseg","mode",key=>levels.forEach(mesh=>mesh.material=materials[key]));
+  get("wirebtn").onclick = e=>{
+    const show = e.currentTarget.getAttribute("aria-pressed") !== "true";
+    e.currentTarget.setAttribute("aria-pressed", show);
+    levels.forEach(mesh=>mesh.children[0].visible=show);
+    draw();
+  };
+  function spin(enabled) {
+    get("spin").setAttribute("aria-pressed",enabled);
+    controls.autoRotate=enabled;
+    renderer.setAnimationLoop(enabled ? ()=>controls.update() : null);
+  }
+  get("spin").onclick=()=>spin(!controls.autoRotate);
+  function reset() {
+    spin(false);
+    camera.position.set(42,59,96);
+    camera.zoom=1;
+    controls.target.set(0,29,0);
+    controls.update();
+    resize();
+  }
+  get("reset").onclick=reset;
+  controls.addEventListener("change",draw);
+  new ResizeObserver(resize).observe(stage);
+  select(0);
+  reset();
+  loading.hidden=true;
+}
+init().catch(error=>{
+  console.error(error);
+  loading.textContent="Не удалось открыть 3D-модель. Проверьте подключение и поддержку WebGL.";
+});
+</script>
+</body>
+</html>
