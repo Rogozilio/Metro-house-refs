@@ -71,7 +71,7 @@ function description(){
 }
 const views=[['img/'+info.id+'.webp','Референс'],[lodImage(0),'LOD0 · вблизи'],[lodImage(2),'LOD2 · вдали']];
 if(embedded){
-  get('info').innerHTML=description()+maps()+'<p><a href="'+info.slug+'-3d.html?v=1#cards" target="_blank" rel="noopener">Описание и все ракурсы ↗</a></p>';
+  get('info').innerHTML=description()+maps()+'<p><a href="'+info.slug+'-3d.html'+revisionQuery+'#cards" target="_blank" rel="noopener">Описание и все ракурсы ↗</a></p>';
 }else{
   const lods=info.lods.map((n,i)=>figure(lodImage(i),'LOD'+i+' · '+fmt(n))).join('');
   get('cards').innerHTML=`<article class="card" id="v-tower"><div>${description()}</div><div>
