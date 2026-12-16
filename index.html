@@ -812,7 +812,7 @@ const PARK_STONES = new Set(["park_boulder", "park_rock_slab", "park_rock_cluste
 const DOWNTOWN_STYLE = new Set(["deco_spire_tower", "stepped_deco_tower", "clock_tower_office", "copper_roof_brick_tower", "domed_round_tower", "twin_towers_skybridge", "wedge_corner_building", "balcony_tower", "banded_glass_tower", "slanted_glass_tower", "deco_bank", "domed_city_hall", "parking_meter", "hotdog_cart", "bike_rack", "vending_machine", "phone_booth", "bronze_statue"]);
 // refs with a 3D lab page: the viewer gets an extra view that embeds it, and a link to the full page
 const LAB3D = { stilt_shack: { page: "shack-textures.html", label: "3D · варианты текстур" },
-  stepped_deco_tower: { page: "stepped-deco-tower-3d.html", version: "2", label: "3D · варианты", link: "Описание ↗" },
+  stepped_deco_tower: { page: "stepped-deco-tower-3d.html", version: "3", label: "3D · 48 осколков", link: "Описание ↗" },
   cinderblock_hut: { page: "block-shed-3d.html", label: "3D · новая модель из Houdini" },
   stacked_shack: { page: "stacked-shack-3d.html", label: "3D · новая модель из Houdini" },
   fire_station: { page: "fire-station-3d.html", label: "3D · новая модель из Houdini" },
@@ -1395,7 +1395,7 @@ function source(it) {
   let src;
   if (mainKey === "34" && DOWNTOWN_STYLE.has(it.id)) {
     src = "реф 3/4: новый стиль центра (15.12.2026)" + (it.id === "stepped_deco_tower"
-      ? " · в Unity — art_deco_corner, 60 м, 475 фрагментов"
+      ? " · 29,18 м · 13 рядов окон · 48 осколков"
       : "; в каталоге этого здания пока нет");
   } else if (mainKey === "34" && PARK_STYLE.has(it.id)) {
     src = "реф 3/4: новый стиль парка (10.12.2026); рендер игровой модели и рефы SlopMachine — следующие виды, прежняя стилизация — последний" + (PARK.has(it.id) ? "; в игре упрощённая модель" : "");

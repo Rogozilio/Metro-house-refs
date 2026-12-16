@@ -195,6 +195,10 @@ figure { margin:0; }
   .card .pbrgrid { gap:5px; }
 }
 @media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#10151c}}
+.gallery img { aspect-ratio:1; }
+.info .zt { font-size:11px; }
+.info .zt td,.info .zt th { padding:3px 1px; }
+body:not(.embed) .panel.info { display:none; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -210,8 +214,8 @@ figure { margin:0; }
   <div class="top"><a class="back" href="./#ref-stepped-deco-tower">← В мудборд</a></div>
   <p class="eyebrow">We Are Destroyers · Downtown · 16.12.2026</p>
   <h1>Ступенчатая башня ар-деко</h1>
-  <p class="lead">Башня высотой <b>60 м</b> со скруглённым углом, ленточными окнами и латунным шпилем. В Unity у основного корпуса <b>12 рядов окон</b>. На рисунке в мудборде их 13. Переключите вариант, чтобы сравнить ритм фасада с одного ракурса.</p>
-  <p class="lead">В разделе «Состояние» можно осмотреть повреждённую стену и все 475 обломков. Ниже — <a href="#cards">описания вариантов</a>, <a href="#details">сравнение с рисунком</a> и <a href="#angles">виды со всех сторон</a>.</p>
+  <p class="lead">Башня высотой <b>29,18 м</b> с двухъярусным основанием, скруглённым углом и латунным шпилем. Над входом идут <b>13 рядов окон</b>. На всю башню приходится <b>48 осколков</b>.</p>
+  <p class="lead">Сравните три уровня детализации или посмотрите, как устроен фасад на изломе. Ниже — <a href="#cards">описание модели</a>, <a href="#details">сравнение с рисунком</a> и <a href="#angles">виды со всех сторон</a>.</p>
   <section class="viewer" aria-label="3D-просмотр">
     <div class="stage" id="stage">
       <div id="loading" class="loading" role="status">Загрузка модели…</div>
@@ -220,9 +224,9 @@ figure { margin:0; }
     <aside class="side">
       <div class="panel"><h3>Референс</h3><img class="refimg" src="img/stepped_deco_tower.webp" alt="Исходный рисунок из Downtown"></div>
       <div class="panel ctl">
-        <div><h3>Вариант</h3><div class="seg" id="pick" role="group" aria-label="Вариант">
-          <button data-pick="unity" aria-pressed="true">Unity · 12 рядов</button>
-          <button data-pick="ref" aria-pressed="false">По рефу · 13 рядов</button>
+        <div><h3>Просмотр</h3><div class="seg" id="pick" role="group" aria-label="Просмотр">
+          <button data-pick="tower" aria-pressed="true">Башня</button>
+          <button data-pick="compare" aria-pressed="false">Три LOD рядом</button>
         </div></div>
         <div><h3>LOD</h3><div class="seg" id="lodseg" role="group" aria-label="Детализация">
           <button data-lod="0" aria-pressed="true">LOD0 · до 15 м</button>
@@ -235,10 +239,12 @@ figure { margin:0; }
           <button data-state="debris" aria-pressed="false">Обломки</button>
         </div><p class="small" id="statenote"></p></div>
         <div><h3>Свет</h3><div class="seg" id="lightseg" role="group" aria-label="Свет">
-          <button data-light="game" aria-pressed="true">Как в игре</button>
+          <button data-light="game" aria-pressed="true">Игровой свет</button>
           <button data-light="pbr" aria-pressed="false">PBR · солнце по рефу</button>
           <button data-light="baked" aria-pressed="false">Карта света</button>
-          <button data-light="normals" aria-pressed="false">Нормали</button>
+          <button data-light="lightOnly" aria-pressed="false">Только свет</button>
+          <button data-light="normals" aria-pressed="false">Нормали PBR</button>
+          <button data-light="geometry" aria-pressed="false">Нормали граней</button>
           <button data-light="flat" aria-pressed="false">Без света</button>
           <button id="wirebtn" aria-pressed="false">Сетка</button>
         </div><p class="small" id="lightnote"></p></div>
@@ -254,17 +260,17 @@ figure { margin:0; }
   <h2>Как сделана башня</h2>
   <div class="cards" id="cards"></div>
   <h2 id="details">Детали в сравнении с референсом</h2>
-  <p class="lead">Слева — исходный рисунок, в центре — модель из Unity, справа — вариант с дополнительным рядом окон. Обе модели сняты в Blender с одной камеры. На рисунке башня шире, а граница между основанием и корпусом проходит выше.</p>
+  <p class="lead">Слева — рисунок из Downtown. В центре и справа — ближняя и дальняя модели с той же точки. Нажмите на изображение, чтобы открыть его целиком.</p>
   <div class="shots comparisons" id="comparison"></div>
   <div class="detail" id="crops"></div>
   <h2 id="angles">Со всех сторон</h2>
-  <p class="lead">У игровой модели четыре пролёта на плоской части главного фасада и два справа. На рисунке не видны тыл и левый бок. Для них смоделированы пять и три пролёта соответственно.</p>
+  <p class="lead">У башни четыре пролёта на плоской части главного фасада и два справа. На рисунке не видны тыл и левый бок. Для них смоделированы пять и три пролёта соответственно.</p>
   <div class="shots gallery" id="gallery"></div>
-  <footer>Геометрия из FBX для Unity и отдельный вариант для сравнения · Рендеры Blender · Интерактивный просмотр Three.js</footer>
+  <footer>Геометрия Houdini · 48 осколков · Рендеры Blender · Интерактивный просмотр Three.js</footer>
 </main>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Увеличенное изображение">
   <img alt=""><button aria-label="Закрыть">×</button>
 </div>
-<script type="module" src="lab/stepped-deco-tower/viewer.js?v=2"></script>
+<script type="module" src="lab/stepped-deco-tower/viewer.js?v=3"></script>
 </body>
 </html>
