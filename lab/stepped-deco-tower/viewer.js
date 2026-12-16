@@ -4,12 +4,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const base = 'lab/stepped-deco-tower/';
-const image = file => base + 'img/' + file;
+const revisionQuery = new URL(import.meta.url).search;
+const image = file => base + 'img/' + file + revisionQuery;
 const get = id => document.getElementById(id);
 const embedded = document.body.classList.contains('embed');
 const modelPath=base+'models/tower';
 const lodImage=i=>image('tower-lod'+i+'.png');
-const zones=[[236,149,84],[255,217,159],[39,89,100],[37,84,91],[59,89,85],[33,68,76],[38,88,100],[97,84,77],[175,111,51],[177,173,160]];
+const zones=[[233,147,83],[255,217,158],[39,89,100],[37,84,91],[59,88,85],[33,65,74],[38,88,100],[97,84,77],[175,111,51],[180,176,162]];
 const zoneNames=['Штукатурка','Камень','Угол','Окна','Рамы','Дверь','Стекло двери','Крыша','Шпиль','Ручки'];
 const sourceRGB=[[250,156,90],[251,210,156],[37,89,103],[30,67,77],[56,86,85],[32,69,72],[32,81,93],[103,89,81],[161,102,47],[195,183,167]];
 const fmt = n => n.toLocaleString('ru-RU');
@@ -29,12 +30,12 @@ function maps(){
   return '<h4 class="sub">Карты PBR</h4><p>Окраска хранится в вершинах. На первом листе — материал широких плоскостей, на втором — полосы для узких профилей. Для света и затенения служит вторая UV-развёртка.</p>'+
     ['field','trim'].map((sheet,i)=>'<b>'+(i?'Профили':'Плоскости')+'</b><div class="pbrgrid">'+
       channels.map(([ext,label])=>figure(image('tower-'+sheet+ext+'.png'),label)).join('')+'</div>').join('')+
-    '<div class="pbrgrid">'+figure(modelPath+'_AO.png','Затенение AO')+figure(modelPath+'_Light.png','Свет')+'</div>';
+    '<div class="pbrgrid">'+figure(modelPath+'_AO.png'+revisionQuery,'Затенение AO')+figure(modelPath+'_Light.png'+revisionQuery,'Свет')+'</div>';
 }
 function description(){
   return `<h3>Ступенчатая башня ар-деко</h3>
     <div class="badges"><span class="badge free">Без платных генераций</span><span class="badge neutral">Параметрическая модель</span></div>
-    <p>Парные рёбра идут от основания до уступов. На углу три тёмные секции стекла огибают фасад. Над двойной дверью повторяется ступенчатый силуэт навершия.</p>
+    <p>Парные рёбра идут от основания до уступов. На прямых углах каменные стойки огибают обе стены. На скруглённом углу три тёмные секции стекла образуют витраж. Над двойной дверью повторяется ступенчатый силуэт навершия.</p>
     <h4 class="sub">Как сделано</h4>
     <ol class="steps">
       <li>Камеру подобрали по рисунку. Высота дверной створки 2,10 м задаёт масштаб.</li>
@@ -47,7 +48,7 @@ function description(){
       <dt>Инструменты</dt><dd>Houdini, VEX, Blender</dd>
       <dt>Время</dt><dd>Около 2 часов со сборкой и проверкой</dd>
       <dt>Текстуры</dt><dd>2 листа 2048 × 2048</dd>
-      <dt>LOD0 / 1 / 2</dt><dd>27 624 / 13 844 / 4 766 треугольников</dd>
+      <dt>LOD0 / 1 / 2</dt><dd>27 584 / 13 816 / 4 738 треугольников</dd>
       <dt>Бюджет</dt><dd>32 000 для целой башни</dd>
     </dl>
     <h4 class="sub">Разрушение</h4>
@@ -60,9 +61,9 @@ function description(){
 }
 const views=[['img/stepped_deco_tower.webp','Референс'],[lodImage(0),'LOD0 · вблизи'],[lodImage(2),'LOD2 · вдали']];
 if(embedded){
-  get('info').innerHTML=description()+maps()+'<p><a href="stepped-deco-tower-3d.html?v=3#cards" target="_blank" rel="noopener">Описание и все ракурсы ↗</a></p>';
+  get('info').innerHTML=description()+maps()+'<p><a href="stepped-deco-tower-3d.html?v=4#cards" target="_blank" rel="noopener">Описание и все ракурсы ↗</a></p>';
 }else{
-  const lods=[27624,13844,4766].map((n,i)=>figure(lodImage(i),'LOD'+i+' · '+fmt(n))).join('');
+  const lods=[27584,13816,4738].map((n,i)=>figure(lodImage(i),'LOD'+i+' · '+fmt(n))).join('');
   get('cards').innerHTML=`<article class="card" id="v-tower"><div>${description()}</div><div>
     <div class="shots">${lods}</div>${maps()}
     <h4 class="sub">Осмотреть в 3D</h4><div class="seg">
@@ -150,7 +151,7 @@ function surfaces(src,cut=false){
   return {flat:new THREE.MeshBasicMaterial(props),normals,geometry:new THREE.MeshNormalMaterial({side:THREE.DoubleSide}),pbr};
 }
 async function loadTower(){
-  const [gltf,light]=await Promise.all([loader.loadAsync(modelPath+'.glb'),textureLoader.loadAsync(modelPath+'_Game.png')]);
+  const [gltf,light]=await Promise.all([loader.loadAsync(modelPath+'.glb'+revisionQuery),textureLoader.loadAsync(modelPath+'_Game.png'+revisionQuery)]);
   light.flipY=false;
   light.channel=1;
   light.colorSpace=THREE.SRGBColorSpace;
@@ -180,7 +181,7 @@ function loadOnce(key,load){
   return assets.get(key);
 }
 async function loadPieces(){
-  const {scene:root}=await loader.loadAsync(modelPath+'-48.glb');
+  const {scene:root}=await loader.loadAsync(modelPath+'-48.glb'+revisionQuery);
   const pieces=root.children.slice(),meshes=[];
   if(pieces.length!==48)throw Error('Ожидалось 48 осколков');
   root.traverse(o=>{if(o.isMesh)meshes.push(o);});
@@ -214,7 +215,7 @@ function arrange(model,debris){
   });
 }
 async function prepareBaked(){
-  const map=await textureLoader.loadAsync(modelPath+'_Light.png');
+  const map=await textureLoader.loadAsync(modelPath+'_Light.png'+revisionQuery);
   map.flipY=false;
   map.channel=1;
   map.colorSpace=THREE.SRGBColorSpace;
@@ -231,7 +232,7 @@ async function preparePBR(){
     environment=pm.fromScene(room,.04).texture;
     room.dispose(); pm.dispose();
   }
-  const aoMap=await loadOnce('ao',()=>textureLoader.loadAsync(modelPath+'_AO.png'));
+  const aoMap=await loadOnce('ao',()=>textureLoader.loadAsync(modelPath+'_AO.png'+revisionQuery));
   aoMap.flipY=false;
   aoMap.channel=1;
   for(const mesh of standing.meshes)Object.assign(mesh.userData.mats.pbr,{aoMap,needsUpdate:true});
