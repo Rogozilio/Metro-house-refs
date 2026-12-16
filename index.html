@@ -899,7 +899,8 @@ const LAB3D_PROPS = { fire_hydrant: { page: "hydrant-3d.html", label: "3D · н�
   henge_lintel: { page: "henge-lintel-3d.html", version: "tile18b", label: "3D · новая модель из Houdini" },
   henge_bluestone_a: { page: "henge-bluestone-a-3d.html", version: "tile18b", label: "3D · новая модель из Houdini" },
   park_rock_slab: { page: "park-rock-slab-3d.html", version: "tile18b", label: "3D · новая модель из Houdini" },
-  phone_booth: { page: "phone-booth-3d.html", label: "3D · новая модель из Houdini" } };
+  phone_booth: { page: "phone-booth-3d.html", label: "3D · новая модель из Houdini" },
+  bike_rack: { page: "bike-rack-3d.html", label: "3D · новая модель из Houdini" } };
 function labOf(it) { return (it.kind === "props" ? LAB3D_PROPS : LAB3D)[it.id]; }
 // Ready refs: the Houdini model is built from the card's CURRENT main picture. Not derived from LAB3D on purpose:
 // the Houdini hydrant was built from an older picture than both hydrant cards show now.
@@ -921,6 +922,7 @@ READY.add("h:copper_roof_brick_tower");
 READY.add("p:taxi");
 READY.add("p:police_car");
 READY.add("p:phone_booth");
+READY.add("p:bike_rack");
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
@@ -934,6 +936,7 @@ POLISH.add("h:deco_bank");
 POLISH.add("h:slanted_glass_tower");
 POLISH.add("h:domed_round_tower");
 POLISH.add("p:phone_booth");
+POLISH.add("p:bike_rack");
 const isPolish = it => POLISH.has(KIND[it.kind].key + it.id);
 // Grey check: the card shows the owner's new reference and no model is built from it yet (owner 2026-12-10).
 // Once a model lands, put the card in READY: the green or yellow mark then wins over the grey one.
