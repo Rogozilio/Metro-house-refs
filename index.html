@@ -829,6 +829,7 @@ const LAB3D = { stilt_shack: { page: "shack-textures.html", label: "3D · вар
   domed_city_hall: { page: "domed-city-hall-3d.html", version: "1", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   deco_bank: { page: "deco-bank-3d.html", version: "1", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   slanted_glass_tower: { page: "slanted-glass-tower-3d.html", version: "1", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
+  domed_round_tower: { page: "domed-round-tower-3d.html", version: "1", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   copper_roof_brick_tower: { page: "copper-roof-brick-tower-3d.html", version: "2", label: "3D · 48 осколков", link: "Описание ↗" },
   cinderblock_hut: { page: "block-shed-3d.html", label: "3D · новая модель из Houdini" },
   stacked_shack: { page: "stacked-shack-3d.html", label: "3D · новая модель из Houdini" },
@@ -914,6 +915,7 @@ READY.add("h:wedge_corner_building");
 READY.add("h:domed_city_hall");
 READY.add("h:deco_bank");
 READY.add("h:slanted_glass_tower");
+READY.add("h:domed_round_tower");
 READY.add("h:copper_roof_brick_tower");
 READY.add("p:taxi");
 READY.add("p:police_car");
@@ -928,6 +930,7 @@ POLISH.add("h:wedge_corner_building");
 POLISH.add("h:domed_city_hall");
 POLISH.add("h:deco_bank");
 POLISH.add("h:slanted_glass_tower");
+POLISH.add("h:domed_round_tower");
 const isPolish = it => POLISH.has(KIND[it.kind].key + it.id);
 // Grey check: the card shows the owner's new reference and no model is built from it yet (owner 2026-12-10).
 // Once a model lands, put the card in READY: the green or yellow mark then wins over the grey one.
@@ -963,6 +966,7 @@ VIEWS.wedge_corner_building.push(["r34", "lab/wedge-corner-building/img/tower-lo
 VIEWS.domed_city_hall.push(["r34", "lab/domed-city-hall/img/tower-lod0.png?v=1"], ["refComparison", "lab/domed-city-hall/img/tower-comparison.png?v=1"]);
 VIEWS.deco_bank.push(["r34", "lab/deco-bank/img/tower-lod0.png?v=1"], ["refComparison", "lab/deco-bank/img/tower-comparison.png?v=1"]);
 VIEWS.slanted_glass_tower.push(["r34", "lab/slanted-glass-tower/img/tower-lod0.png?v=1"], ["refComparison", "lab/slanted-glass-tower/img/tower-comparison.png?v=1"]);
+VIEWS.domed_round_tower.push(["r34", "lab/domed-round-tower/img/tower-lod0.png?v=1"], ["refComparison", "lab/domed-round-tower/img/tower-comparison.png?v=1"]);
 VIEW_NAMES.refComparison = "Сравнение";
 VIEWS.copper_roof_brick_tower.push(
   ["r34", "lab/copper-roof-brick-tower/img/tower-lod0.png?v=2"],
