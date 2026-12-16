@@ -840,7 +840,8 @@ const LAB3D = { stilt_shack: { page: "shack-textures.html", label: "3D · вар
   park_museum: { page: "museum-3d.html", label: "3D · новая модель из Houdini" },
   park_cafe: { page: "coffee-pavilion-3d.html", label: "3D · новая модель из Houdini" },
   bandstand: { page: "bandstand-3d.html", label: "3D · новая модель из Houdini" },
-  twin_towers_skybridge: { page: "twin-towers-skybridge-3d.html", label: "3D · новая модель из Houdini" } };
+  twin_towers_skybridge: { page: "twin-towers-skybridge-3d.html", label: "3D · новая модель из Houdini" },
+  banded_glass_tower: { page: "teal-tower-3d.html", label: "3D · новая модель из Houdini" } };
 // props with a 3D lab page (a new model of that catalogue prop, not yet in the game's catalogue)
 const LAB3D_PROPS = { fire_hydrant: { page: "hydrant-3d.html", label: "3D · новая модель из Houdini" },
   residential_fire_hydrant: { page: "residential-hydrant-3d.html", label: "3D · новая модель из Houdini" },
@@ -891,12 +892,12 @@ function labOf(it) { return (it.kind === "props" ? LAB3D_PROPS : LAB3D)[it.id]; 
 const READY = new Set(["p:park_boulder", "p:park_rock_cluster", "p:park_standing_rock", "p:park_rock_faceted", "p:park_rock_long", "p:park_rock_wedge", "p:park_boulder_moss", "p:park_rock_slab_moss", "p:park_rock_cluster_moss", "p:park_standing_rock_moss", "p:henge_great_broken", "p:henge_sarsen_stump", "p:henge_sarsen_broken", "p:henge_lintel", "p:henge_bluestone_a", "p:henge_bluestone_leaning", "p:henge_sarsen_a", "p:park_rock_sandstone", "h:stilt_shack", "h:park_cafe", "h:cinderblock_hut", "h:stacked_shack",
   "h:fire_station", "h:police_station", "h:stone_church", "h:red_brick_four_storey_townhouse_clean", "h:strip_mall",
   "h:federal_painted_row", "p:residential_mailbox", "h:amber-bay-building-2", "p:residential_trash_bin", "h:gas_station", "h:supermarket", "p:residential_fire_hydrant", "h:hospital",
-  "p:iambird_hatchback_blue", "p:iambird_hatchback_pink", "p:iambird_wagon_green", "p:iambird_wagon_purple", "p:iambird_police_car", "p:iambird_taxi", "p:iambird_ice_cream_van", "p:iambird_van_blue", "p:iambird_van_orange", "p:picnic_table", "p:residential_street_lamp", "h:yellow_three_storey_shop_mcp", "h:ochre-quoin-house", "p:residential_traffic_light", "p:playground_slide", "h:brownstone_row", "p:residential_park_bench", "h:red_two_storey_house_mcp", "h:bowfront_limestone_row", "h:brick_school", "h:park_stage", "h:orangery", "h:park_museum", "p:equestrian_statue", "p:stone_fountain", "p:cafe_chair", "p:merry_go_round", "p:stone_obelisk", "p:swing_set", "p:drinking_fountain", "p:rose_pergola", "p:play_tower", "p:cafe_table", "p:park_lamp", "p:stage_bench", "p:seesaw", "h:bandstand", "p:grand_fountain", "p:park_rock_slab", "h:twin_towers_skybridge"]);
+  "p:iambird_hatchback_blue", "p:iambird_hatchback_pink", "p:iambird_wagon_green", "p:iambird_wagon_purple", "p:iambird_police_car", "p:iambird_taxi", "p:iambird_ice_cream_van", "p:iambird_van_blue", "p:iambird_van_orange", "p:picnic_table", "p:residential_street_lamp", "h:yellow_three_storey_shop_mcp", "h:ochre-quoin-house", "p:residential_traffic_light", "p:playground_slide", "h:brownstone_row", "p:residential_park_bench", "h:red_two_storey_house_mcp", "h:bowfront_limestone_row", "h:brick_school", "h:park_stage", "h:orangery", "h:park_museum", "p:equestrian_statue", "p:stone_fountain", "p:cafe_chair", "p:merry_go_round", "p:stone_obelisk", "p:swing_set", "p:drinking_fountain", "p:rose_pergola", "p:play_tower", "p:cafe_table", "p:park_lamp", "p:stage_bench", "p:seesaw", "h:bandstand", "p:grand_fountain", "p:park_rock_slab", "h:twin_towers_skybridge", "h:banded_glass_tower"]);
 READY.add("h:copper_roof_brick_tower");
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
-const POLISH = new Set(["h:twin_towers_skybridge"]);
+const POLISH = new Set(["h:twin_towers_skybridge", "h:banded_glass_tower"]);
 const isPolish = it => POLISH.has(KIND[it.kind].key + it.id);
 // Grey check: the card shows the owner's new reference and no model is built from it yet (owner 2026-12-10).
 // Once a model lands, put the card in READY: the green or yellow mark then wins over the grey one.
