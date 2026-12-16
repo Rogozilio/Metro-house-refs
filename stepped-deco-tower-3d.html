@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v13H4z' fill='%231c6c87'/%3E%3C/svg%3E">
-<title>Ступенчатая башня ар-деко</title>
+<title>Ступенчатая башня ар-деко · Downtown</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -68,6 +68,61 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 20px; margin: 40p
 .info h3 { margin: 0 0 6px; }
 .info p { margin: 0 0 8px; }
 .info ol, .info ul { margin: 0 0 8px; padding-left: 18px; }
+.info li { margin: 3px 0; }
+.info .sub { margin: 10px 0 4px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.info .row { padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.info .row:first-of-type { border-top: 0; padding-top: 0; }
+.info .row:hover b { color: var(--accent); }
+.info .row span { display: block; color: var(--muted); }
+.info .facts { font-size: 12px; margin: 8px 0; }
+.info .zt { font-size: 12px; }
+
+.cards { display: grid; gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; }
+@media (max-width: 900px) { .card { grid-template-columns: 1fr; } }
+.card h3 { font-family: var(--display); font-weight: 500; font-size: 18px; margin: 0 0 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.badge { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.badge.free { color: var(--free); } .badge.paid { color: var(--paid); } .badge.neutral { color: var(--muted); }
+.card p { margin: 0 0 10px; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 10px; }
+@media (max-width: 560px) { .pc { grid-template-columns: 1fr; } }
+.pc h4 { margin: 0 0 4px; font-size: 13px; }
+.pc ul { margin: 0; padding-left: 18px; }
+.pc li { margin: 2px 0; }
+.meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.shots { display: grid; gap: 10px; }
+.shots img { border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.shots figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.pbrgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 4px 0 6px; }
+.pbrgrid figure { margin: 0; }
+.pbrgrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); cursor: zoom-in; display: block; }
+.pbrgrid figcaption { font-size: 10px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+.show3d { font: inherit; font-size: 13px; margin-top: 4px; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.card h4.sub { margin: 14px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.steps { margin: 0 0 6px; padding-left: 20px; }
+.steps li { margin: 4px 0; }
+.plain { margin: 0; padding-left: 18px; }
+.plain li { margin: 2px 0; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 12px 0; font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.zt { border-collapse: collapse; font-size: 13px; width: 100%; }
+.zt th, .zt td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+.zt th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.zt .far { color: var(--paid); font-weight: 600; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--line); }
+code { font-family: var(--mono); font-size: .92em; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border-radius: 14px; overflow: hidden; }
+.table th, .table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 18px; max-width: 860px; }
+.verdict p { margin: 0 0 8px; }
+.verdict p:last-child { margin: 0; }
+.lightbox { position: fixed; inset: 0; background: rgba(5, 8, 12, .94); display: grid; place-items: center; z-index: 50; padding: 16px; cursor: zoom-out; }
+.lightbox img { max-height: 92vh; width: auto; border-radius: 8px; }
+footer { margin: 40px 0 30px; font-size: 12px; color: var(--muted); }
 /* ?embed=1: inside the moodboard's viewer, only the 3D stage and its controls */
 body.embed { background: transparent; overflow: hidden; }
 body.embed .wrap { max-width: none; padding: 0; }
@@ -84,13 +139,62 @@ body.embed .seg button { font-size: 12px; padding: 4px 9px; }
   body.embed .stage { border-radius: 16px 16px 0 0; }
   body.embed .side { border-radius: 0 0 16px 16px; max-height: 50vh; }
 }
-body:not(.embed) .refimg {height: min(28vh,245px); width:100%; object-fit:contain; padding:6px;}
-.stage {height: min(76vh,820px); max-height: none;}
-.wrap {padding-bottom:24px}
-@media (max-width:900px){body:not(.embed) .side .panel:first-child{order:2}.stage{height:60vh;min-height:320px}}
-@media (max-width:700px){body.embed .hint{display:none}body.embed .side{max-height:42vh}.side h3{margin-bottom:4px}}
-@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#10151c}}
-
+body:not(.embed) .stage { position:sticky; top:12px; height:82vh; max-height:940px; }
+body:not(.embed) .refimg { height:235px; width:100%; object-fit:contain; padding:6px; cursor:zoom-in; }
+.side, .card > div { min-width:0; overflow-wrap:anywhere; }
+.panel.info { min-height:0; }
+body:not(.embed) .info { max-height:360px; overflow:auto; }
+.seg button:disabled { opacity:.45; cursor:not-allowed; }
+.panel.ctl { gap:12px; }
+.panel.ctl .small { margin-top:5px; }
+.panel.ctl h3 { margin-bottom:5px; }
+.shots { align-content:start; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.shots figure { margin:0; min-width:0; }
+.shots img { width:100%; object-fit:contain; background:var(--stage); }
+.shots img:focus-visible, .pbrgrid img:focus-visible { outline:3px solid var(--accent); }
+.shots figcaption { margin-top:6px; font-size:13px; }
+.card .shots { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.card .shots img { aspect-ratio: .46; padding:5px; }
+.card .shots figure.wide { grid-column:1/-1; }
+.card .shots .wide img { aspect-ratio:auto; padding:0; }
+.gallery, .comparisons { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.gallery img { aspect-ratio:.6; }
+.comparisons { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.comparisons img { aspect-ratio:.5; }
+.detail { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.detail figure { background:var(--stage); border-radius:12px; margin:0; overflow:hidden; }
+.detail .crop { display:block; border:0; width:100%; padding:0; cursor:zoom-in; position:relative; aspect-ratio:1.55; overflow:hidden; background:transparent; }
+.crop img { position:absolute; width:100%; height:auto; left:0; transform:translateY(-50%); }
+.detail figcaption { padding:8px 12px; font-size:13px; }
+.detail h3 { grid-column:1/-1; margin:14px 0 0; font-size:16px; }
+figure { margin:0; }
+#info .zt { font-size:11px; }
+#info .zt .meta { font-size:10px; }
+#info .zt td, #info .zt th { padding-right:3px; }
+.card .pbrgrid { gap:10px; }
+.card .pbrgrid figcaption { font-size:12px; }
+.card .pbrgrid img { background:var(--stage); }
+.hint { right:10px; text-align:center; }
+#loading { background:var(--stage); }
+#lightbox img { max-width:100%; object-fit:contain; background:var(--stage); }
+#lightbox button { position:absolute; right:14px; top:14px; color:white; background:#17202b; border:1px solid #fff9; border-radius:40px; font-size:24px; width:44px; height:44px; cursor:pointer; }
+@media(max-width:900px){
+  body:not(.embed) .stage {height:59vh; position:relative; top:0; min-height:330px;}
+  body:not(.embed) .side .panel:first-child { order:2; }
+  body:not(.embed) .info { max-height:none; }
+  .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px){
+  .hint {display:none}
+  .detail, .shots { gap:6px; }
+  .detail figcaption { padding:5px; font-size:11px; }
+  body.embed .side { max-height:46vh; }
+  body.embed .panel.ctl { gap:8px; }
+  .zt { font-size:12px; }
+  .card { padding:12px; }
+  .card .pbrgrid { gap:5px; }
+}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#10151c}}
 </style>
 <script type="importmap">
 { "imports": {
@@ -101,141 +205,66 @@ body:not(.embed) .refimg {height: min(28vh,245px); width:100%; object-fit:contai
 </head>
 <body>
 <script>if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");</script>
+
 <main class="wrap">
-  <div class="top"><a class="back" href="./#ref-stepped-deco-tower">← К карточке в мудборде</a></div>
-  <p class="eyebrow">We Are Destroyers · Downtown</p>
+  <div class="top"><a class="back" href="./#ref-stepped-deco-tower">← В мудборд</a></div>
+  <p class="eyebrow">We Are Destroyers · Downtown · 16.12.2026</p>
   <h1>Ступенчатая башня ар-деко</h1>
-  <p class="lead">Сравните три уровня детализации башни с одного ракурса. На первом видны оконные откосы и выступающие рёбра, на дальнем рисунок фасада передаёт текстура.</p>
+  <p class="lead">Башня высотой <b>60 м</b> со скруглённым углом, ленточными окнами и латунным шпилем. В Unity у основного корпуса <b>12 рядов окон</b>. На рисунке в мудборде их 13. Переключите вариант, чтобы сравнить ритм фасада с одного ракурса.</p>
+  <p class="lead">В разделе «Состояние» можно осмотреть повреждённую стену и все 475 обломков. Ниже — <a href="#cards">описания вариантов</a>, <a href="#details">сравнение с рисунком</a> и <a href="#angles">виды со всех сторон</a>.</p>
   <section class="viewer" aria-label="3D-просмотр">
     <div class="stage" id="stage">
-      <div class="loading" id="loading" role="status">Загрузка модели…</div>
-      <div class="hint">Вращайте мышью или пальцем · Масштаб меняется колесом или щипком</div>
+      <div id="loading" class="loading" role="status">Загрузка модели…</div>
+      <div class="hint">Тяните для вращения · Колесо или щипок для масштаба · Правая кнопка для сдвига</div>
     </div>
     <aside class="side">
-      <div class="panel"><h3>Референс</h3><img class="refimg" src="img/stepped_deco_tower.webp" alt="Исходный рисунок башни ар-деко"></div>
+      <div class="panel"><h3>Референс</h3><img class="refimg" src="img/stepped_deco_tower.webp" alt="Исходный рисунок из Downtown"></div>
       <div class="panel ctl">
-        <div><h3>Детализация</h3><div class="seg" id="lodseg" role="group" aria-label="Уровень детализации">
-          <button data-lod="0" aria-pressed="true">LOD0</button>
-          <button data-lod="1" aria-pressed="false">LOD1</button>
-          <button data-lod="2" aria-pressed="false">LOD2</button>
+        <div><h3>Вариант</h3><div class="seg" id="pick" role="group" aria-label="Вариант">
+          <button data-pick="unity" aria-pressed="true">Unity · 12 рядов</button>
+          <button data-pick="ref" aria-pressed="false">По рефу · 13 рядов</button>
         </div></div>
-        <p class="small" id="tris" aria-live="polite"></p>
-        <div><h3>Отображение</h3><div class="seg" id="lightseg" role="group" aria-label="Материал">
-          <button data-mode="studio" aria-pressed="true">Студия</button>
-          <button data-mode="flat" aria-pressed="false">Без света</button>
-          <button data-mode="normals" aria-pressed="false">Нормали</button>
+        <div><h3>LOD</h3><div class="seg" id="lodseg" role="group" aria-label="Детализация">
+          <button data-lod="0" aria-pressed="true">LOD0 · до 15 м</button>
+          <button data-lod="1" aria-pressed="false">LOD1 · 15–25 м</button>
+          <button data-lod="2" aria-pressed="false">LOD2 · от 25 м</button>
+        </div><p class="small" id="tris" aria-live="polite"></p></div>
+        <div><h3>Состояние</h3><div class="seg" id="stateseg" role="group" aria-label="Состояние">
+          <button data-state="whole" aria-pressed="true">Целая</button>
+          <button data-state="damage" aria-pressed="false">Повреждение</button>
+          <button data-state="debris" aria-pressed="false">Обломки</button>
+        </div><p class="small" id="statenote"></p></div>
+        <div><h3>Свет</h3><div class="seg" id="lightseg" role="group" aria-label="Свет">
+          <button data-light="game" aria-pressed="true">Как в игре</button>
+          <button data-light="pbr" aria-pressed="false">PBR · солнце по рефу</button>
+          <button data-light="baked" aria-pressed="false">Карта света</button>
+          <button data-light="normals" aria-pressed="false">Нормали</button>
+          <button data-light="flat" aria-pressed="false">Без света</button>
           <button id="wirebtn" aria-pressed="false">Сетка</button>
-        </div></div>
-        <div class="seg">
-          <button id="spin" aria-pressed="false">Автовращение</button>
+        </div><p class="small" id="lightnote"></p></div>
+        <div><h3>Вращение</h3><div class="seg" id="spinseg" role="group" aria-label="Автовращение">
+          <button data-spin="1" aria-pressed="false">Авто</button>
+          <button data-spin="0" aria-pressed="true">Стоп</button>
           <button id="reset">Исходный вид</button>
-        </div>
+        </div></div>
       </div>
-      <div class="panel info">
-        <h3>Модель в Unity</h3>
-        <p><b>60 м</b> в высоту · 16,6 × 12,4 м в плане</p>
-        <p>Два этажа у основания, 12 типовых этажей и ступенчатое завершение с латунным шпилем.</p>
-        <p>В игре башня разбивается на 475 фрагментов. Здесь показана целая модель.</p>
-        <code>art_deco_corner</code>
-      </div>
+      <div class="panel info" id="info" aria-live="polite"></div>
     </aside>
   </section>
+  <h2>Как сделана башня</h2>
+  <div class="cards" id="cards"></div>
+  <h2 id="details">Детали в сравнении с референсом</h2>
+  <p class="lead">Слева — исходный рисунок, в центре — модель из Unity, справа — вариант с дополнительным рядом окон. Обе модели сняты в Blender с одной камеры. На рисунке башня шире, а граница между основанием и корпусом проходит выше.</p>
+  <div class="shots comparisons" id="comparison"></div>
+  <div class="detail" id="crops"></div>
+  <h2 id="angles">Со всех сторон</h2>
+  <p class="lead">У игровой модели четыре пролёта на плоской части главного фасада и два справа. На рисунке не видны тыл и левый бок. Для них смоделированы пять и три пролёта соответственно.</p>
+  <div class="shots gallery" id="gallery"></div>
+  <footer>Геометрия из FBX для Unity и отдельный вариант для сравнения · Рендеры Blender · Интерактивный просмотр Three.js</footer>
 </main>
-<script type="module">
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-
-const get = id => document.getElementById(id);
-const stage = get("stage");
-const loading = get("loading");
-async function init() {
-  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-  stage.prepend(renderer.domElement);
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,500);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.minZoom = .5;
-  controls.maxZoom = 24;
-  controls.autoRotateSpeed = .9;
-  const sun = new THREE.DirectionalLight(0xfff8ee, 2.15);
-  sun.position.set(-5,9,6);
-  scene.add(sun, new THREE.HemisphereLight(0xf4f8ff,0xffeee0,2.4));
-  const {scene:building} = await new GLTFLoader().loadAsync("lab/stepped-deco-tower/models/art_deco_corner.glb");
-  scene.add(building);
-  const levels = [0,1,2].map(n => building.getObjectByName("original_LOD" + n));
-  const studio = levels[0].material;
-  studio.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const materials = { studio, flat:new THREE.MeshBasicMaterial({map:studio.map}), normals:new THREE.MeshNormalMaterial() };
-  const wire = new THREE.MeshBasicMaterial({color:0x112230,wireframe:true,transparent:true,opacity:.6,depthWrite:false});
-  for (const mat of Object.values(materials)) {
-    mat.polygonOffset = true;
-    mat.polygonOffsetFactor = 1;
-    mat.polygonOffsetUnits = 1;
-  }
-  for (const mesh of levels) {
-    const edges = new THREE.Mesh(mesh.geometry, wire);
-    edges.visible = false;
-    mesh.add(edges);
-  }
-  function draw() { renderer.render(scene,camera); }
-  function resize() {
-    const w=stage.clientWidth, h=stage.clientHeight;
-    if (!w || !h) return;
-    const aspect=w/h, half=Math.max(35,12.5/aspect);
-    Object.assign(camera,{top:half,bottom:-half,left:-half*aspect,right:half*aspect});
-    camera.updateProjectionMatrix();
-    renderer.setSize(w,h,false);
-    draw();
-  }
-  function select(index) {
-    levels.forEach((mesh,i) => mesh.visible = i===index);
-    const count = levels[index].geometry.index.count/3;
-    get("tris").textContent = "Треугольников — " + count.toLocaleString("ru-RU");
-    draw();
-  }
-  function group(id,attribute,action) {
-    const buttons = get(id).querySelectorAll("[data-"+attribute+"]");
-    buttons.forEach(btn => btn.onclick=()=>{
-      buttons.forEach(b=>b.setAttribute("aria-pressed",b===btn));
-      action(btn.dataset[attribute]);
-      draw();
-    });
-  }
-  group("lodseg","lod",value=>select(Number(value)));
-  group("lightseg","mode",key=>levels.forEach(mesh=>mesh.material=materials[key]));
-  get("wirebtn").onclick = e=>{
-    const show = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    e.currentTarget.setAttribute("aria-pressed", show);
-    levels.forEach(mesh=>mesh.children[0].visible=show);
-    draw();
-  };
-  function spin(enabled) {
-    get("spin").setAttribute("aria-pressed",enabled);
-    controls.autoRotate=enabled;
-    renderer.setAnimationLoop(enabled ? ()=>controls.update() : null);
-  }
-  get("spin").onclick=()=>spin(!controls.autoRotate);
-  function reset() {
-    spin(false);
-    camera.position.set(42,59,96);
-    camera.zoom=1;
-    controls.target.set(0,29,0);
-    controls.update();
-    resize();
-  }
-  get("reset").onclick=reset;
-  controls.addEventListener("change",draw);
-  new ResizeObserver(resize).observe(stage);
-  select(0);
-  reset();
-  loading.hidden=true;
-}
-init().catch(error=>{
-  console.error(error);
-  loading.textContent="Не удалось открыть 3D-модель. Проверьте подключение и поддержку WebGL.";
-});
-</script>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Увеличенное изображение">
+  <img alt=""><button aria-label="Закрыть">×</button>
+</div>
+<script type="module" src="lab/stepped-deco-tower/viewer.js?v=2"></script>
 </body>
 </html>
