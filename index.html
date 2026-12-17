@@ -826,7 +826,7 @@ const LAB3D = { stilt_shack: { page: "shack-textures.html", label: "3D · вар
   clock_tower_office: { page: "clock-tower-office-3d.html", version: "2", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   balcony_tower: { page: "balcony-tower-3d.html", version: "4", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   wedge_corner_building: { page: "wedge-corner-building-3d.html", version: "2", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
-  domed_city_hall: { page: "domed-city-hall-3d.html", version: "3", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
+  domed_city_hall: { page: "domed-city-hall-3d.html", version: "4", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   deco_bank: { page: "deco-bank-3d.html", version: "2", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   slanted_glass_tower: { page: "slanted-glass-tower-3d.html", version: "1", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
   domed_round_tower: { page: "domed-round-tower-3d.html", version: "3", label: "3D · 48 осколков", link: "Описание ↗", downtown: true },
@@ -953,7 +953,6 @@ const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
 const POLISH = new Set(["p:bronze_statue"]);
-POLISH.add("h:domed_city_hall");
 POLISH.add("p:vintage_convertible");
 POLISH.add("p:golf_cart");
 POLISH.add("p:luxury_sedan");
@@ -996,7 +995,7 @@ VIEWS.deco_spire_tower.push(["r34", "lab/deco-spire-tower/img/tower-lod0.png?v=4
 VIEWS.clock_tower_office.push(["r34", "lab/clock-tower-office/img/tower-lod0.png?v=2"], ["refComparison", "lab/clock-tower-office/img/tower-comparison.png?v=2"]);
 VIEWS.balcony_tower.push(["r34", "lab/balcony-tower/img/tower-lod0.png?v=4"], ["refComparison", "lab/balcony-tower/img/tower-comparison.png?v=4"]);
 VIEWS.wedge_corner_building.push(["r34", "lab/wedge-corner-building/img/tower-lod0.png?v=2"], ["refComparison", "lab/wedge-corner-building/img/tower-comparison.png?v=2"]);
-VIEWS.domed_city_hall.push(["r34", "lab/domed-city-hall/img/tower-lod0.png?v=3"], ["refComparison", "lab/domed-city-hall/img/tower-comparison.png?v=3"]);
+VIEWS.domed_city_hall.push(["r34", "lab/domed-city-hall/img/tower-lod0.png?v=4"], ["refComparison", "lab/domed-city-hall/img/tower-comparison.png?v=4"]);
 VIEWS.deco_bank.push(["r34", "lab/deco-bank/img/tower-lod0.png?v=2"], ["refComparison", "lab/deco-bank/img/tower-comparison.png?v=2"]);
 VIEWS.slanted_glass_tower.push(["r34", "lab/slanted-glass-tower/img/tower-lod0.png?v=1"], ["refComparison", "lab/slanted-glass-tower/img/tower-comparison.png?v=1"]);
 VIEWS.domed_round_tower.push(["r34", "lab/domed-round-tower/img/tower-lod0.png?v=3"], ["refComparison", "lab/domed-round-tower/img/tower-comparison.png?v=3"], ["portalLight", "lab/domed-round-tower/img/tower-entrance.png?v=3"], ["terracePaving", "lab/domed-round-tower/img/tower-terrace.png?v=3"]);
