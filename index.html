@@ -931,7 +931,7 @@ READY.add("p:vending_machine");
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
-const POLISH = new Set(["p:parking_meter"]);
+const POLISH = new Set([]);
 POLISH.add("h:deco_spire_tower");
 POLISH.add("h:clock_tower_office");
 POLISH.add("h:balcony_tower");
