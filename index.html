@@ -904,6 +904,16 @@ const LAB3D_PROPS = { fire_hydrant: { page: "hydrant-3d.html", label: "3D · н�
   phone_booth: { page: "phone-booth-3d.html", label: "3D · новая модель из Houdini" },
   bike_rack: { page: "bike-rack-3d.html", label: "3D · новая модель из Houdini" },
   parking_meter: { page: "parking-meter-3d.html", label: "3D · новая модель из Houdini" },
+  vintage_convertible: { page: "vintage-convertible-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  golf_cart: { page: "golf-cart-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  luxury_sedan: { page: "luxury-sedan-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  luxury_suv: { page: "luxury-suv-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  sports_car: { page: "sports-car-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  forklift: { page: "forklift-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  pickup: { page: "pickup-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  box_truck: { page: "box-truck-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  city_bus: { page: "city-bus-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  delivery_van: { page: "delivery-van-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
   hotdog_cart: { page: "hot-dog-cart-3d.html", label: "3D · новая модель из Houdini" } };
 function labOf(it) { return (it.kind === "props" ? LAB3D_PROPS : LAB3D)[it.id]; }
 // Ready refs: the Houdini model is built from the card's CURRENT main picture. Not derived from LAB3D on purpose:
@@ -922,6 +932,16 @@ READY.add("h:domed_city_hall");
 READY.add("h:deco_bank");
 READY.add("h:slanted_glass_tower");
 READY.add("h:domed_round_tower");
+READY.add("p:vintage_convertible");
+READY.add("p:golf_cart");
+READY.add("p:luxury_sedan");
+READY.add("p:luxury_suv");
+READY.add("p:sports_car");
+READY.add("p:forklift");
+READY.add("p:pickup");
+READY.add("p:box_truck");
+READY.add("p:city_bus");
+READY.add("p:delivery_van");
 READY.add("h:copper_roof_brick_tower");
 READY.add("p:taxi");
 READY.add("p:police_car");
@@ -940,6 +960,16 @@ POLISH.add("h:wedge_corner_building");
 POLISH.add("h:domed_city_hall");
 POLISH.add("h:deco_bank");
 POLISH.add("h:domed_round_tower");
+POLISH.add("p:vintage_convertible");
+POLISH.add("p:golf_cart");
+POLISH.add("p:luxury_sedan");
+POLISH.add("p:luxury_suv");
+POLISH.add("p:sports_car");
+POLISH.add("p:forklift");
+POLISH.add("p:pickup");
+POLISH.add("p:box_truck");
+POLISH.add("p:city_bus");
+POLISH.add("p:delivery_van");
 const isPolish = it => POLISH.has(KIND[it.kind].key + it.id);
 // Grey check: the card shows the owner's new reference and no model is built from it yet (owner 2026-12-10).
 // Once a model lands, put the card in READY: the green or yellow mark then wins over the grey one.
