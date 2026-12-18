@@ -954,6 +954,7 @@ const LAB3D_PROPS = { fire_hydrant: { page: "hydrant-3d.html", label: "3D · н�
   box_truck: { page: "box-truck-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
   city_bus: { page: "city-bus-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
   delivery_van: { page: "delivery-van-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
+  bus_shelter: { page: "bus-shelter-3d.html", label: "3D · новая модель из Houdini", link: "Модель и ракурсы ↗" },
   street_lamp: { page: "city-street-lamp-3d.html", label: "3D · модель из игры", link: "Модель и ракурсы ↗" },
   hotdog_cart: { page: "hot-dog-cart-3d.html", label: "3D · новая модель из Houdini" } };
 function labOf(it) { return (it.kind === "props" ? LAB3D_PROPS : LAB3D)[it.id]; }
@@ -990,6 +991,7 @@ READY.add("p:phone_booth");
 READY.add("p:bike_rack");
 READY.add("p:hotdog_cart");
 READY.add("p:vending_machine");
+READY.add("p:bus_shelter");
 const isReady = it => READY.has(KIND[it.kind].key + it.id);
 // Ready refs whose model is generated but still needs polish: the mark is yellow, not green. A newly generated
 // model goes into READY and here; take it out of here once it is polished.
