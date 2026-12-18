@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v13H4z' fill='%231c6c87'/%3E%3C/svg%3E">
+<title>Уличный фонарь · Улица · Metro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="lab/vehicles/viewer.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script>if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");</script>
+<main class="wrap">
+  <div class="top"><a class="back" href="./#prop-street-lamp">← В мудборд</a><span class="status plain">Модель из игры</span></div>
+  <p class="eyebrow">We Are Destroyers · Улица · Blender</p>
+  <h1>Уличный фонарь</h1>
+  <section class="viewer" aria-label="3D-просмотр" data-model="street_lamp" data-dir="lab/street-props/" data-camera="28,8,30">
+    <div class="stage">
+      <div class="loading" role="status">Загрузка модели…</div>
+      <div class="hint">Тяните для вращения · Колесо или щипок для масштаба</div>
+    </div>
+    <aside class="side">
+      <div class="panel"><h3>Референс</h3><img class="refimg" src="img/p/street_lamp.webp" alt="Уличный фонарь"></div>
+      <div class="panel ctl"></div>
+      <div class="panel info">
+        <h3>Уличный фонарь</h3>
+        <p>Труба с изгибом под прямым углом и вынос с плоским плафоном над дорогой. Модель игры: собрана скриптом make_street_lamp.py по фото улицы (27.10.2026), стоит в центре, промзоне и порту.</p>
+        <p><b>2,06 × 0,5 × 8,85 м</b><br>Вынос × толщина × высота</p>
+        <p class="small">Палитра 1024 × 1024 без запечённого света: свет здесь посчитан по граням, в игре его даёт материал SKToon. LOD1 повторяет LOD0.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script type="module" src="lab/vehicles/viewer.js"></script>
+</body>
+</html>

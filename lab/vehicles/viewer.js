@@ -20,7 +20,7 @@ async function start() {
   controls.minDistance = distance / 8;
   controls.maxDistance = 3 * distance;
 
-  const gltf = await new GLTFLoader().loadAsync('lab/vehicles/' + viewer.dataset.model + '.glb');
+  const gltf = await new GLTFLoader().loadAsync((viewer.dataset.dir || 'lab/vehicles/') + viewer.dataset.model + '.glb');
   const models = [0, 2].map(level => gltf.scene.getObjectByName('LOD' + level));
   const bounds = new THREE.Box3().setFromObject(models[0]);
   const centre = bounds.getCenter(new THREE.Vector3());

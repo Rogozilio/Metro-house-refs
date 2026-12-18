@@ -73,6 +73,9 @@ body.embed .seg button { font-size: 12px; padding: 5px 10px; }
 .loading { padding:18px; text-align:center; pointer-events:none; }
 .wrap { padding-bottom:30px; }
 .status { color:#3a2a00; background:#f4c20d; border-radius:12px; padding:3px 9px; font-size:12px; font-weight:600; }
+/* the board's marks: green = model ready; a plain chip for a model with no mark */
+.status.ready { color:#fff; background:#1d9a50; }
+.status.plain { color:#1c2a33; background:#dfe5e8; }
 .top { justify-content:space-between; }
 .seg button[aria-pressed="true"] { color:var(--panel); }
 .seg button:hover { border-color:var(--accent); }
